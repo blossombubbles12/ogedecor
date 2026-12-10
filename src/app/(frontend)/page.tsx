@@ -1,5 +1,4 @@
 import { Metadata } from "next";
-import ChristmasBanners from "@/components/ChristmasBanners";
 import ChristmasHero from "@/components/ChristmasHero";
 import BrandStory from "@/components/BrandStory";
 import FeaturedProjects from "@/components/FeaturedProjects";
@@ -16,7 +15,6 @@ export default function Home() {
   return (
     <div className="flex flex-col w-full overflow-x-hidden">
       <ChristmasHero />
-      <ChristmasBanners />
       <BrandStory />
       <ShopPreview />
       <FeaturedProjects />
