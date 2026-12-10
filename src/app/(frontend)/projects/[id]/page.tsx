@@ -3,6 +3,7 @@ import { getProjectById } from "@/app/actions";
 import { notFound } from "next/navigation";
 import { Calendar, Tag, ArrowLeft } from "lucide-react";
 import Link from "next/link";
+import ProjectCover from "@/components/ProjectCover";
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
     const { id } = await params;
@@ -14,13 +15,14 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
         };
     }
 
+    const shareImage = project.media.find((item) => item.type === "image");
     return {
         title: project.title,
         description: project.description.substring(0, 160),
         openGraph: {
             title: `${project.title} | OgeDecor`,
             description: project.description.substring(0, 160),
-            images: Array.isArray(project.media) ? [{ url: project.media[0]?.url }] : [],
+            images: shareImage ? [{ url: shareImage.url }] : [],
         },
     };
 }
@@ -52,16 +54,13 @@ export default async function ProjectDetailsPage({ params }: { params: Promise<{
         <div className="min-h-screen bg-background text-foreground">
             {/* Project Hero */}
             <section className="relative h-[70vh] w-full overflow-hidden bg-obsidian text-white">
-                <div
-                    className="absolute inset-0 bg-cover bg-center"
-                    style={{ backgroundImage: `url(${mediaItems[0]?.url})` }}
-                />
+                <ProjectCover media={mediaItems[0]} />
                 <div className="absolute inset-0 bg-black/40" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
 
                 <div className="absolute bottom-12 left-0 right-0">
                     <div className="container mx-auto px-6">
-                        <Link href="/" className="inline-flex items-center gap-2 text-[#f4d28d] text-sm uppercase tracking-widest mb-8 hover:text-white transition-colors">
+                        <Link href="/projects" className="inline-flex items-center gap-2 text-[#f4d28d] text-sm uppercase tracking-widest mb-8 hover:text-white transition-colors">
                             <ArrowLeft size={16} /> Portfolio
                         </Link>
                         <h1 className="text-5xl md:text-7xl font-serif mb-4">{title}</h1>
@@ -69,9 +68,9 @@ export default async function ProjectDetailsPage({ params }: { params: Promise<{
                             <span className="flex items-center gap-2">
                                 <Tag size={16} className="text-[#f4d28d]" /> {category}
                             </span>
-                            <span className="flex items-center gap-2">
+                            {completionDate && <span className="flex items-center gap-2">
                                 <Calendar size={16} className="text-[#f4d28d]" /> {new Date(completionDate).toLocaleDateString('en-US', { year: 'numeric', month: 'long' })}
-                            </span>
+                            </span>}
                         </div>
                     </div>
                 </div>
@@ -95,29 +94,33 @@ export default async function ProjectDetailsPage({ params }: { params: Promise<{
             </section>
 
             {/* Media Gallery */}
-            <section className="pb-24">
+            {mediaItems.length > 0 && <section className="pb-16 md:pb-24" aria-labelledby="project-gallery">
                 <div className="container mx-auto px-6">
-                    <div className="space-y-12">
-                        {mediaItems.map((item: any, index: number) => (
-                            <div key={index} className="relative group">
+                    <h2 id="project-gallery" className="mb-6 font-serif text-3xl md:mb-8 md:text-4xl">Project gallery</h2>
+                    <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+                        {mediaItems.map((item, index) => (
+                            <li key={item.url} className="aspect-[4/3] min-w-0 overflow-hidden rounded-sm bg-surface-muted">
                                 {item.type === "video" ? (
                                     <video
                                         src={item.url}
                                         controls
-                                        className="w-full h-auto rounded-sm shadow-2xl"
+                                        playsInline
+                                        preload="metadata"
+                                        aria-label={`${title} video ${index + 1}`}
+                                        className="size-full bg-obsidian object-contain"
                                     />
                                 ) : (
-                                    <img
-                                        src={item.url}
-                                        alt={`${title} - Media ${index + 1}`}
-                                        className="w-full h-auto rounded-sm shadow-2xl"
-                                    />
+                                    <a href={item.url} target="_blank" rel="noreferrer" className="block size-full focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-gold" aria-label={`Open ${title} photo ${index + 1} in a new tab`}>
+                                        {/* Direct URLs can point to hosts outside Next's image allowlist. */}
+                                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                                        <img src={item.url} alt={`${title} photo ${index + 1}`} loading="lazy" decoding="async" className="size-full object-cover" />
+                                    </a>
                                 )}
-                            </div>
+                            </li>
                         ))}
-                    </div>
+                    </ul>
                 </div>
-            </section>
+            </section>}
 
             {/* Navigation */}
             <section className="py-24 border-t border-foreground/10">

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { getProjects } from "@/app/actions";
 import { useEffect, useState } from "react";
+import ProjectCover from "@/components/ProjectCover";
 
 export default function FeaturedProjects() {
     const [projects, setProjects] = useState<any[]>([]);
@@ -62,7 +63,6 @@ export default function FeaturedProjects() {
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-6">
                     {displayProjects.map((project: any, index: number) => {
                         const firstMedia = Array.isArray(project.media) ? project.media[0] : project.media;
-                        const imageUrl = typeof firstMedia === 'string' ? firstMedia : firstMedia?.url;
                         const size = index === 0 || index === 3 ? "col-span-2 md:col-span-2" : "col-span-1";
 
                         return (
@@ -74,10 +74,7 @@ export default function FeaturedProjects() {
                                     viewport={{ once: true }}
                                     className="group relative h-[200px] sm:h-[320px] md:h-[400px] overflow-hidden bg-neutral-900 cursor-pointer rounded-lg sm:rounded-xl"
                                 >
-                                    <div
-                                        className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
-                                        style={{ backgroundImage: `url(${imageUrl})` }}
-                                    />
+                                    <ProjectCover media={firstMedia} className="transition-transform duration-700 motion-safe:group-hover:scale-110" />
                                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent group-hover:from-black/90 transition-colors duration-300" />
 
                                     <div className="absolute bottom-0 left-0 right-0 p-3.5 sm:p-6 md:p-8">

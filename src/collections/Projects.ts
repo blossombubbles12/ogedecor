@@ -40,7 +40,10 @@ export const Projects: CollectionConfig = {
       name: 'featuredImage',
       type: 'upload',
       relationTo: 'media',
-      label: 'Featured Media (Image or Video)',
+      label: 'Portfolio Cover (Image or Video)',
+      admin: {
+        description: 'Choose an existing file from the Media library or upload one. This cover appears on portfolio cards and the project page. Leave it empty to use the first gallery item.',
+      },
     },
     {
       name: 'media',

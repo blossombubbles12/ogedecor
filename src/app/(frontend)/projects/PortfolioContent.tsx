@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { getProjects } from "@/app/actions";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import ProjectCover from "@/components/ProjectCover";
 
 const CATEGORIES = ["All", "Residential", "Commercial", "Custom Decor"];
 
@@ -100,7 +101,7 @@ export default function PortfolioContent() {
                     >
                         <AnimatePresence mode="popLayout">
                             {filteredProjects.map((project, index) => {
-                                const mainImage = Array.isArray(project.media) ? project.media[0]?.url : project.media;
+                                const cover = Array.isArray(project.media) ? project.media[0] : project.media;
                                 // Randomize card heights for a creative staggered look
                                 const isTall = index % 3 === 1;
 
@@ -114,7 +115,7 @@ export default function PortfolioContent() {
                                         transition={{ duration: 0.5, delay: index * 0.05 }}
                                         className={`group relative overflow-hidden bg-neutral-900 rounded-sm ${isTall ? "md:row-span-2 h-[600px] md:h-full" : "h-[450px]"}`}
                                     >
-                                        <div className="absolute inset-0 bg-cover bg-center transition-transform duration-1000 group-hover:scale-110" style={{ backgroundImage: `url(${mainImage})` }} />
+                                        <ProjectCover media={cover} className="transition-transform duration-1000 motion-safe:group-hover:scale-110" />
                                         <div className="absolute inset-0 bg-black/30 group-hover:bg-black/60 transition-colors duration-500" />
 
                                         <div className="absolute inset-0 p-8 flex flex-col justify-end translate-y-8 group-hover:translate-y-0 transition-transform duration-500">
@@ -123,7 +124,7 @@ export default function PortfolioContent() {
 
                                             <Link
                                                 href={`/projects/${project.id}`}
-                                                className="inline-flex items-center gap-3 text-foreground border-b border-foreground/20 pb-2 self-start hover:border-gold hover:text-gold transition-all duration-300"
+                                                className="inline-flex items-center gap-3 text-white border-b border-white/40 pb-2 self-start hover:border-[#f4d28d] hover:text-[#f4d28d] transition-colors duration-300"
                                             >
                                                 <span className="text-sm uppercase tracking-widest">Explore Project</span>
                                                 <ArrowUpRight size={18} />
