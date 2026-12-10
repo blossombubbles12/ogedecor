@@ -9,11 +9,14 @@ export default function Footer() {
             <div className="container mx-auto px-6">
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
                     <div className="space-y-6">
-                        <img
-                            src="/ogedecor.png"
-                            alt="OgeDecor Logo"
-                            className="h-12 w-auto object-contain brand-wordmark mb-6"
-                        />
+                        <Link href="/" className="relative inline-flex">
+                            <span className="christmas-logo-hat" aria-hidden="true" />
+                            <img
+                                src="/ogedecor.png"
+                                alt="OgeDecor Logo"
+                                className="h-12 w-auto object-contain brand-wordmark"
+                            />
+                        </Link>
                         <p className="text-muted text-sm leading-relaxed max-w-xs">
                             Redefining spaces with African elegance and modern luxury.
                             Creating timeless environments that tell your unique story.

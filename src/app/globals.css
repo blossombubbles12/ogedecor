@@ -123,6 +123,32 @@ footer > .christmas-lights {
   box-shadow: 0 0 5px color-mix(in srgb, var(--bulb) 45%, transparent);
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .christmas-lights span::after {
+    animation: christmas-twinkle 4.8s ease-in-out infinite;
+  }
+
+  .christmas-lights span:nth-child(3n + 2)::after {
+    animation-delay: -1.6s;
+  }
+
+  .christmas-lights span:nth-child(3n)::after {
+    animation-delay: -3.2s;
+  }
+}
+
+@keyframes christmas-twinkle {
+  0%, 100% {
+    opacity: 0.32;
+    box-shadow: 0 0 0 transparent;
+  }
+
+  42%, 58% {
+    opacity: 1;
+    box-shadow: 0 0 6px 1px color-mix(in srgb, var(--bulb) 65%, transparent);
+  }
+}
+
 .bg-strip-pattern {
   background-color: var(--surface-muted);
   background-image: repeating-linear-gradient(

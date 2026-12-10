@@ -78,21 +78,20 @@ export default function Testimonials() {
             </section>
 
             {/* Final CTA */}
-            <section className="py-32 relative overflow-hidden flex items-center justify-center bg-zinc-900">
-                <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1558603668-6570496b66f8?q=80&w=2000&auto=format&fit=crop')] bg-cover bg-center opacity-30 mix-blend-overlay" />
-                <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-background" />
-
-                <div className="relative z-10 container mx-auto px-6 text-center">
-                    <h2 className="text-4xl md:text-6xl font-serif text-foreground mb-8">Ready to elevate your space?</h2>
-                    <p className="text-muted max-w-xl mx-auto mb-10 text-lg">
-                        Let's create something extraordinary together. Book a consultation and start your design journey with OgeDecor.
-                    </p>
-                    <Link
-                        href="/contact"
-                        className="inline-block bg-gold text-on-gold px-10 py-4 font-bold tracking-widest text-sm uppercase hover:bg-white transition-colors duration-300 transform hover:scale-105"
-                    >
-                        Start Your Design Journey
-                    </Link>
+            <section className="bg-surface-muted bg-[url('/christmas-sectional.webp')] bg-cover bg-[center_57%] pt-56 pb-6 sm:px-8 md:bg-[center_55%] md:py-24">
+                <div className="container mx-auto flex justify-end px-4">
+                    <div className="w-full max-w-lg bg-surface/95 px-6 py-8 text-center md:px-10 md:py-12 md:text-left">
+                        <h2 className="mb-5 font-serif text-4xl text-foreground md:text-5xl">Ready to elevate your space?</h2>
+                        <p className="mb-7 text-lg text-muted">
+                            Let&apos;s create something extraordinary together. Book a consultation and start your design journey with OgeDecor.
+                        </p>
+                        <Link
+                            href="/contact"
+                            className="inline-block bg-gold px-6 py-4 text-sm font-bold uppercase tracking-widest text-on-gold transition-colors hover:bg-gold-light focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+                        >
+                            Start Your Design Journey
+                        </Link>
+                    </div>
                 </div>
             </section>
         </>
