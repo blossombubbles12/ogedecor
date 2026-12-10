@@ -261,21 +261,21 @@ export default function CheckoutModal({
                     initial={{ opacity: 0, scale: 0.95, y: 20 }}
                     animate={{ opacity: 1, scale: 1, y: 0 }}
                     exit={{ opacity: 0, scale: 0.95, y: 20 }}
-                    className="relative w-full max-w-3xl bg-[#0F0F12] border border-white/10 rounded-2xl shadow-2xl overflow-hidden z-10 max-h-[90vh] flex flex-col"
+                    className="relative w-full max-w-3xl bg-surface border border-foreground/10 rounded-2xl shadow-2xl overflow-hidden z-10 max-h-[90vh] flex flex-col"
                 >
                     {/* Header */}
-                    <div className="p-6 border-b border-white/10 flex items-center justify-between bg-black/40">
+                    <div className="p-6 border-b border-foreground/10 flex items-center justify-between bg-surface-muted">
                         <div>
                             <span className="text-[10px] tracking-[0.3em] font-medium uppercase text-gold">
                                 Ogedecor
                             </span>
-                            <h2 className="font-serif text-2xl text-sand mt-0.5">
+                            <h2 className="font-serif text-2xl text-foreground mt-0.5">
                                 {step === "details" ? "Secure Checkout & White-Glove Logistics" : "Order Confirmed"}
                             </h2>
                         </div>
                         <button
                             onClick={onClose}
-                            className="p-2 text-white/50 hover:text-white rounded-full hover:bg-white/5 transition-colors"
+                            className="p-2 text-muted hover:text-foreground rounded-full hover:bg-foreground/5 transition-colors"
                         >
                             <X size={20} />
                         </button>
@@ -291,7 +291,7 @@ export default function CheckoutModal({
                                 </h3>
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                     <div>
-                                        <label className="block text-xs uppercase tracking-wider text-white/60 mb-1.5">
+                                        <label className="block text-xs uppercase tracking-wider text-muted mb-1.5">
                                             Full Name *
                                         </label>
                                         <input
@@ -300,11 +300,11 @@ export default function CheckoutModal({
                                             value={formData.customerName}
                                             onChange={(e) => setFormData({ ...formData, customerName: e.target.value })}
                                             placeholder="e.g. Adebayo Adeleke"
-                                            className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-sand placeholder:text-white/20 text-sm focus:border-gold outline-none transition-colors"
+                                            className="w-full px-4 py-3 bg-foreground/5 border border-foreground/10 rounded-xl text-foreground placeholder:text-muted text-sm focus:border-gold outline-none transition-colors"
                                         />
                                     </div>
                                     <div>
-                                        <label className="block text-xs uppercase tracking-wider text-white/60 mb-1.5">
+                                        <label className="block text-xs uppercase tracking-wider text-muted mb-1.5">
                                             Email Address *
                                         </label>
                                         <input
@@ -313,11 +313,11 @@ export default function CheckoutModal({
                                             value={formData.customerEmail}
                                             onChange={(e) => setFormData({ ...formData, customerEmail: e.target.value })}
                                             placeholder="adebayo@example.com"
-                                            className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-sand placeholder:text-white/20 text-sm focus:border-gold outline-none transition-colors"
+                                            className="w-full px-4 py-3 bg-foreground/5 border border-foreground/10 rounded-xl text-foreground placeholder:text-muted text-sm focus:border-gold outline-none transition-colors"
                                         />
                                     </div>
                                     <div className="md:col-span-2">
-                                        <label className="block text-xs uppercase tracking-wider text-white/60 mb-1.5">
+                                        <label className="block text-xs uppercase tracking-wider text-muted mb-1.5">
                                             Phone / WhatsApp Number *
                                         </label>
                                         <input
@@ -326,7 +326,7 @@ export default function CheckoutModal({
                                             value={formData.customerPhone}
                                             onChange={(e) => setFormData({ ...formData, customerPhone: e.target.value })}
                                             placeholder="+234 803 123 4567"
-                                            className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-sand placeholder:text-white/20 text-sm focus:border-gold outline-none transition-colors"
+                                            className="w-full px-4 py-3 bg-foreground/5 border border-foreground/10 rounded-xl text-foreground placeholder:text-muted text-sm focus:border-gold outline-none transition-colors"
                                         />
                                     </div>
                                 </div>
@@ -340,7 +340,7 @@ export default function CheckoutModal({
                                 </h3>
                                 <div className="space-y-4">
                                     <div>
-                                        <label className="block text-xs uppercase tracking-wider text-white/60 mb-1.5">
+                                        <label className="block text-xs uppercase tracking-wider text-muted mb-1.5">
                                             Street Address (Residence / Commercial Property) *
                                         </label>
                                         <input
@@ -349,37 +349,37 @@ export default function CheckoutModal({
                                             value={formData.street}
                                             onChange={(e) => setFormData({ ...formData, street: e.target.value })}
                                             placeholder="e.g. 15 Queen's Drive, Ikoyi, Penthouse Suite"
-                                            className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-sand placeholder:text-white/20 text-sm focus:border-gold outline-none transition-colors"
+                                            className="w-full px-4 py-3 bg-foreground/5 border border-foreground/10 rounded-xl text-foreground placeholder:text-muted text-sm focus:border-gold outline-none transition-colors"
                                         />
                                     </div>
                                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                                         <div>
-                                            <label className="block text-xs uppercase tracking-wider text-white/60 mb-1.5">City *</label>
+                                            <label className="block text-xs uppercase tracking-wider text-muted mb-1.5">City *</label>
                                             <input
                                                 required
                                                 type="text"
                                                 value={formData.city}
                                                 onChange={(e) => setFormData({ ...formData, city: e.target.value })}
-                                                className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-sand text-sm focus:border-gold outline-none"
+                                                className="w-full px-4 py-3 bg-foreground/5 border border-foreground/10 rounded-xl text-foreground text-sm focus:border-gold outline-none"
                                             />
                                         </div>
                                         <div>
-                                            <label className="block text-xs uppercase tracking-wider text-white/60 mb-1.5">State *</label>
+                                            <label className="block text-xs uppercase tracking-wider text-muted mb-1.5">State *</label>
                                             <input
                                                 required
                                                 type="text"
                                                 value={formData.state}
                                                 onChange={(e) => setFormData({ ...formData, state: e.target.value })}
-                                                className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-sand text-sm focus:border-gold outline-none"
+                                                className="w-full px-4 py-3 bg-foreground/5 border border-foreground/10 rounded-xl text-foreground text-sm focus:border-gold outline-none"
                                             />
                                         </div>
                                         <div>
-                                            <label className="block text-xs uppercase tracking-wider text-white/60 mb-1.5">Country</label>
+                                            <label className="block text-xs uppercase tracking-wider text-muted mb-1.5">Country</label>
                                             <input
                                                 readOnly
                                                 type="text"
                                                 value={formData.country}
-                                                className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-sand/60 text-sm cursor-not-allowed"
+                                                className="w-full px-4 py-3 bg-foreground/5 border border-foreground/10 rounded-xl text-foreground text-sm cursor-not-allowed"
                                             />
                                         </div>
                                     </div>
@@ -404,30 +404,30 @@ export default function CheckoutModal({
                                                 className={`p-4 rounded-xl border cursor-pointer transition-all ${
                                                     isSelected
                                                         ? "border-gold bg-gold/5 shadow-md shadow-gold/10"
-                                                        : "border-white/10 bg-white/[0.02] hover:border-white/20"
+                                                        : "border-foreground/10 bg-white/[0.02] hover:border-foreground/20"
                                                 }`}
                                             >
                                                 <div className="flex items-start justify-between">
                                                     <div className="flex items-center gap-3">
                                                         <div
                                                             className={`w-4 h-4 rounded-full border flex items-center justify-center ${
-                                                                isSelected ? "border-gold bg-gold" : "border-white/30"
+                                                                isSelected ? "border-gold bg-gold" : "border-foreground/30"
                                                             }`}
                                                         >
-                                                            {isSelected && <div className="w-1.5 h-1.5 rounded-full bg-obsidian" />}
+                                                            {isSelected && <div className="w-1.5 h-1.5 rounded-full bg-background" />}
                                                         </div>
                                                         <div>
-                                                            <h4 className="font-serif text-sand text-sm font-medium">
+                                                            <h4 className="font-serif text-foreground text-sm font-medium">
                                                                 {method.title}
                                                             </h4>
-                                                            <p className="text-xs text-white/50 mt-0.5">{method.description}</p>
+                                                            <p className="text-xs text-muted mt-0.5">{method.description}</p>
                                                         </div>
                                                     </div>
                                                     <div className="text-right flex-shrink-0 ml-4">
                                                         <span className="font-medium text-sm text-gold">
                                                             {isFree ? "Free" : `${currencySymbol}${method.price.toLocaleString()}`}
                                                         </span>
-                                                        <span className="block text-[10px] text-white/40">
+                                                        <span className="block text-[10px] text-muted">
                                                             {method.estimatedDays}
                                                         </span>
                                                     </div>
@@ -455,12 +455,12 @@ export default function CheckoutModal({
                                             onClick={() => setFormData({ ...formData, paymentMethod: opt.id as any })}
                                             className={`p-3.5 rounded-xl border cursor-pointer text-xs transition-all ${
                                                 formData.paymentMethod === opt.id
-                                                    ? "border-gold bg-gold/10 text-sand"
-                                                    : "border-white/10 bg-white/[0.02] text-white/60 hover:border-white/20"
+                                                    ? "border-gold bg-gold/10 text-foreground"
+                                                    : "border-foreground/10 bg-white/[0.02] text-muted hover:border-foreground/20"
                                             }`}
                                         >
-                                            <p className="font-medium text-sand">{opt.label}</p>
-                                            <p className="text-[10px] text-white/40 mt-1">{opt.desc}</p>
+                                            <p className="font-medium text-foreground">{opt.label}</p>
+                                            <p className="text-[10px] text-muted mt-1">{opt.desc}</p>
                                         </div>
                                     ))}
                                 </div>
@@ -468,7 +468,7 @@ export default function CheckoutModal({
 
                             {/* Section 5: Special Delivery Instructions */}
                             <div>
-                                <label className="block text-xs uppercase tracking-wider text-white/60 mb-1.5">
+                                <label className="block text-xs uppercase tracking-wider text-muted mb-1.5">
                                     Access & Fragile Handling Notes (Optional)
                                 </label>
                                 <textarea
@@ -476,25 +476,25 @@ export default function CheckoutModal({
                                     value={formData.specialInstructions}
                                     onChange={(e) => setFormData({ ...formData, specialInstructions: e.target.value })}
                                     placeholder="e.g. Please coordinate with security gate. Service elevator available on 3rd floor."
-                                    className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-sand placeholder:text-white/20 text-sm focus:border-gold outline-none"
+                                    className="w-full px-4 py-3 bg-foreground/5 border border-foreground/10 rounded-xl text-foreground placeholder:text-muted text-sm focus:border-gold outline-none"
                                 />
                             </div>
 
                             {/* Order Total & Submit */}
-                            <div className="p-6 bg-black/60 border border-white/10 rounded-2xl space-y-4">
+                            <div className="p-6 bg-surface-muted border border-foreground/10 rounded-2xl space-y-4">
                                 <div className="space-y-2 text-sm">
-                                    <div className="flex justify-between text-white/60">
+                                    <div className="flex justify-between text-muted">
                                         <span>Items Subtotal ({items.length} pieces)</span>
-                                        <span className="text-sand">{currencySymbol}{subtotal.toLocaleString()}</span>
+                                        <span className="text-foreground">{currencySymbol}{subtotal.toLocaleString()}</span>
                                     </div>
-                                    <div className="flex justify-between text-white/60">
+                                    <div className="flex justify-between text-muted">
                                         <span>Logistics & Handling</span>
                                         <span className="text-gold">
                                             {deliveryFee === 0 ? "Complimentary" : `${currencySymbol}${deliveryFee.toLocaleString()}`}
                                         </span>
                                     </div>
-                                    <div className="border-t border-white/10 pt-3 flex justify-between items-baseline">
-                                        <span className="font-serif text-sand text-base">Grand Total</span>
+                                    <div className="border-t border-foreground/10 pt-3 flex justify-between items-baseline">
+                                        <span className="font-serif text-foreground text-base">Grand Total</span>
                                         <span className="font-serif text-2xl text-gold">
                                             {currencySymbol}{grandTotal.toLocaleString()}
                                         </span>
@@ -504,21 +504,21 @@ export default function CheckoutModal({
                                 <button
                                     type="submit"
                                     disabled={submitting}
-                                    className="w-full py-4 bg-[#25D366] hover:bg-[#20ba59] text-obsidian font-medium tracking-wider uppercase text-xs rounded-xl transition-all duration-300 flex items-center justify-center gap-2 shadow-lg shadow-[#25D366]/20 disabled:opacity-50"
+                                    className="w-full py-4 bg-[#25D366] hover:bg-[#20ba59] text-foreground font-medium tracking-wider uppercase text-xs rounded-xl transition-all duration-300 flex items-center justify-center gap-2 shadow-lg shadow-[#25D366]/20 disabled:opacity-50"
                                 >
                                     {submitting ? (
                                         <>
-                                            <Loader2 size={16} className="animate-spin text-obsidian" />
+                                            <Loader2 size={16} className="animate-spin text-foreground" />
                                             <span>Submitting Order to WhatsApp...</span>
                                         </>
                                     ) : (
                                         <>
-                                            <MessageCircle size={18} className="text-obsidian fill-obsidian/20" />
+                                            <MessageCircle size={18} className="text-foreground fill-obsidian/20" />
                                             <span className="font-semibold">Submit Order via WhatsApp ({currencySymbol}{grandTotal.toLocaleString()})</span>
                                         </>
                                     )}
                                 </button>
-                                <p className="text-[11px] text-center text-white/40 flex items-center justify-center gap-1.5">
+                                <p className="text-[11px] text-center text-muted flex items-center justify-center gap-1.5">
                                     <ShieldCheck size={13} className="text-gold" />
                                     <span>Directly sends all order details to admin WhatsApp (+234 906 838 9852) for express confirmation</span>
                                 </p>
@@ -537,21 +537,21 @@ export default function CheckoutModal({
                                         <MessageCircle size={12} />
                                         WhatsApp Order Submitted
                                     </span>
-                                    <h3 className="font-serif text-3xl text-sand mt-2">Thank You, {confirmedOrder?.customerName}</h3>
-                                    <p className="text-white/60 text-sm max-w-md mx-auto mt-1">
+                                    <h3 className="font-serif text-3xl text-foreground mt-2">Thank You, {confirmedOrder?.customerName}</h3>
+                                    <p className="text-muted text-sm max-w-md mx-auto mt-1">
                                         Your order reference <span className="text-gold font-mono font-bold">{confirmedOrder?.orderNumber}</span> has been prepared.
                                     </p>
                                 </div>
                             </div>
 
                             {/* Direct WhatsApp Call to Action Box */}
-                            <div className="bg-gradient-to-br from-[#25D366]/15 via-black/40 to-black/60 border border-[#25D366]/30 rounded-2xl p-6 space-y-4 text-center">
-                                <div className="flex items-center justify-center gap-2 text-sand font-serif text-lg">
+                            <div className="bg-gradient-to-br from-[#25D366]/15 via-surface-muted to-surface-muted border border-[#25D366]/30 rounded-2xl p-6 space-y-4 text-center">
+                                <div className="flex items-center justify-center gap-2 text-foreground font-serif text-lg">
                                     <MessageCircle className="text-[#25D366]" size={22} />
                                     <span>Admin WhatsApp Follow-Up</span>
                                 </div>
-                                <p className="text-xs text-white/70 max-w-md mx-auto leading-relaxed">
-                                    If your WhatsApp did not open automatically, tap below to chat directly with the OgeDecor admin concierge on <strong className="text-white">+234 906 838 9852</strong> with all your order details:
+                                <p className="text-xs text-muted max-w-md mx-auto leading-relaxed">
+                                    If your WhatsApp did not open automatically, tap below to chat directly with the OgeDecor admin concierge on <strong className="text-foreground">+234 906 838 9852</strong> with all your order details:
                                 </p>
 
                                 <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1">
@@ -560,7 +560,7 @@ export default function CheckoutModal({
                                             href={confirmedOrder.whatsappUrl}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="w-full sm:w-auto px-6 py-3.5 bg-[#25D366] hover:bg-[#20ba59] text-obsidian font-semibold tracking-wider uppercase text-xs rounded-xl transition-all shadow-lg shadow-[#25D366]/20 flex items-center justify-center gap-2"
+                                            className="w-full sm:w-auto px-6 py-3.5 bg-[#25D366] hover:bg-[#20ba59] text-foreground font-semibold tracking-wider uppercase text-xs rounded-xl transition-all shadow-lg shadow-[#25D366]/20 flex items-center justify-center gap-2"
                                         >
                                             <MessageCircle size={16} />
                                             <span>Open in WhatsApp Now</span>
@@ -570,7 +570,7 @@ export default function CheckoutModal({
                                     <button
                                         type="button"
                                         onClick={handleCopyDetails}
-                                        className="w-full sm:w-auto px-5 py-3.5 bg-white/10 hover:bg-white/15 text-sand font-medium tracking-wider uppercase text-xs rounded-xl border border-white/15 transition-all flex items-center justify-center gap-2"
+                                        className="w-full sm:w-auto px-5 py-3.5 bg-foreground/10 hover:bg-foreground/15 text-foreground font-medium tracking-wider uppercase text-xs rounded-xl border border-foreground/15 transition-all flex items-center justify-center gap-2"
                                     >
                                         {copied ? (
                                             <>
@@ -588,15 +588,15 @@ export default function CheckoutModal({
                             </div>
 
                             {/* Order Summary Receipt Box */}
-                            <div className="bg-white/[0.03] border border-white/10 rounded-2xl p-6 max-w-xl mx-auto space-y-4">
-                                <div className="flex justify-between items-center border-b border-white/10 pb-3">
-                                    <span className="text-xs uppercase tracking-wider text-white/50">Order Reference</span>
+                            <div className="bg-white/[0.03] border border-foreground/10 rounded-2xl p-6 max-w-xl mx-auto space-y-4">
+                                <div className="flex justify-between items-center border-b border-foreground/10 pb-3">
+                                    <span className="text-xs uppercase tracking-wider text-muted">Order Reference</span>
                                     <span className="font-mono text-gold font-bold">{confirmedOrder?.orderNumber}</span>
                                 </div>
 
                                 {/* Items list preview */}
-                                <div className="space-y-3 py-1 border-b border-white/10">
-                                    <span className="text-xs uppercase tracking-wider text-white/50 block">Pieces Reserved</span>
+                                <div className="space-y-3 py-1 border-b border-foreground/10">
+                                    <span className="text-xs uppercase tracking-wider text-muted block">Pieces Reserved</span>
                                     {confirmedOrder?.items?.map((item: any) => (
                                         <div key={item.id} className="flex items-center justify-between gap-3 text-sm">
                                             <div className="flex items-center gap-3 min-w-0">
@@ -604,12 +604,12 @@ export default function CheckoutModal({
                                                     <img
                                                         src={item.image}
                                                         alt={item.name}
-                                                        className="w-10 h-10 object-cover rounded-lg border border-white/10 flex-shrink-0"
+                                                        className="w-10 h-10 object-cover rounded-lg border border-foreground/10 flex-shrink-0"
                                                     />
                                                 )}
                                                 <div className="truncate">
-                                                    <p className="text-sand truncate text-xs font-medium">{item.name}</p>
-                                                    <p className="text-[11px] text-white/40">Qty: {item.quantity}</p>
+                                                    <p className="text-foreground truncate text-xs font-medium">{item.name}</p>
+                                                    <p className="text-[11px] text-muted">Qty: {item.quantity}</p>
                                                 </div>
                                             </div>
                                             <span className="font-mono text-xs text-gold flex-shrink-0">
@@ -620,21 +620,21 @@ export default function CheckoutModal({
                                 </div>
 
                                 <div className="space-y-2 text-xs">
-                                    <div className="flex justify-between items-center text-white/60">
+                                    <div className="flex justify-between items-center text-muted">
                                         <span>Delivery Method</span>
-                                        <span className="text-sand">{confirmedOrder?.selectedMethodTitle}</span>
+                                        <span className="text-foreground">{confirmedOrder?.selectedMethodTitle}</span>
                                     </div>
-                                    <div className="flex justify-between items-center text-white/60">
+                                    <div className="flex justify-between items-center text-muted">
                                         <span>Estimated Transit</span>
-                                        <span className="text-sand">{confirmedOrder?.estimatedDays}</span>
+                                        <span className="text-foreground">{confirmedOrder?.estimatedDays}</span>
                                     </div>
-                                    <div className="flex justify-between items-center text-white/60">
+                                    <div className="flex justify-between items-center text-muted">
                                         <span>Destination</span>
-                                        <span className="text-sand text-right truncate max-w-[240px]">
+                                        <span className="text-foreground text-right truncate max-w-[240px]">
                                             {confirmedOrder?.street}, {confirmedOrder?.city}
                                         </span>
                                     </div>
-                                    <div className="flex justify-between items-center text-white/60">
+                                    <div className="flex justify-between items-center text-muted">
                                         <span>Logistics Fee</span>
                                         <span className="text-gold">
                                             {confirmedOrder?.deliveryFee === 0 ? "Complimentary" : `${currencySymbol}${confirmedOrder?.deliveryFee.toLocaleString()}`}
@@ -642,8 +642,8 @@ export default function CheckoutModal({
                                     </div>
                                 </div>
 
-                                <div className="flex justify-between items-center border-t border-white/10 pt-3">
-                                    <span className="font-serif text-sand text-sm">Total Payable</span>
+                                <div className="flex justify-between items-center border-t border-foreground/10 pt-3">
+                                    <span className="font-serif text-foreground text-sm">Total Payable</span>
                                     <span className="font-serif text-xl text-gold font-bold">
                                         {currencySymbol}{confirmedOrder?.grandTotal.toLocaleString()}
                                     </span>
@@ -653,7 +653,7 @@ export default function CheckoutModal({
                             <div className="flex justify-center pt-2">
                                 <button
                                     onClick={onClose}
-                                    className="px-8 py-3.5 bg-white/5 hover:bg-white/10 text-white/80 hover:text-white font-medium tracking-wider uppercase text-xs rounded-xl border border-white/10 transition-all"
+                                    className="px-8 py-3.5 bg-foreground/5 hover:bg-foreground/10 text-muted hover:text-foreground font-medium tracking-wider uppercase text-xs rounded-xl border border-foreground/10 transition-all"
                                 >
                                     Continue Exploring Ogedecor
                                 </button>

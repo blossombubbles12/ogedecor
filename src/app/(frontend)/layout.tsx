@@ -52,7 +52,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${playfair.variable} ${montserrat.variable} antialiased bg-obsidian text-sand`}
+        className={`${playfair.variable} ${montserrat.variable} antialiased bg-background text-foreground`}
       >
         <CartProvider>
           <NavBar />

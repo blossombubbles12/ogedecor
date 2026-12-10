@@ -6,7 +6,7 @@ import { ArrowLeft, Shield } from "lucide-react";
 
 export default function PrivacyContent() {
     return (
-        <main className="min-h-screen bg-obsidian text-sand py-32 px-6">
+        <main className="min-h-screen bg-background text-foreground py-32 px-6">
             <div className="container mx-auto max-w-4xl">
                 {/* Back Link */}
                 <motion.div
@@ -14,7 +14,7 @@ export default function PrivacyContent() {
                     animate={{ opacity: 1, x: 0 }}
                     className="mb-12"
                 >
-                    <Link href="/" className="inline-flex items-center gap-2 text-gold text-sm uppercase tracking-widest hover:text-white transition-colors">
+                    <Link href="/" className="inline-flex items-center gap-2 text-gold text-sm uppercase tracking-widest hover:text-foreground transition-colors">
                         <ArrowLeft size={16} /> Back to Home
                     </Link>
                 </motion.div>
@@ -31,7 +31,7 @@ export default function PrivacyContent() {
                     <motion.h1
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
-                        className="text-5xl md:text-6xl font-serif text-white mb-6"
+                        className="text-5xl md:text-6xl font-serif text-foreground mb-6"
                     >
                         Privacy Policy
                     </motion.h1>
@@ -39,7 +39,7 @@ export default function PrivacyContent() {
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         transition={{ delay: 0.2 }}
-                        className="text-white/40 text-sm tracking-widest uppercase"
+                        className="text-muted text-sm tracking-widest uppercase"
                     >
                         Last Updated: January 23, 2026
                     </motion.p>
@@ -50,7 +50,7 @@ export default function PrivacyContent() {
                     initial={{ opacity: 0, y: 30 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.3 }}
-                    className="prose prose-invert prose-gold max-w-none space-y-12 text-white/70 leading-relaxed"
+                    className="prose prose-invert prose-gold max-w-none space-y-12 text-muted leading-relaxed"
                 >
                     <section>
                         <h2 className="text-2xl font-serif text-gold mb-4 uppercase tracking-widest">At OgeDecor</h2>

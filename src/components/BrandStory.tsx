@@ -10,7 +10,7 @@ export default function BrandStory() {
                 <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
                     <defs>
                         <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-                            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="currentColor" strokeWidth="0.5" className="text-white" />
+                            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="currentColor" strokeWidth="0.5" className="text-foreground" />
                         </pattern>
                     </defs>
                     <rect width="100%" height="100%" fill="url(#grid)" />
@@ -26,15 +26,15 @@ export default function BrandStory() {
                         transition={{ duration: 0.8 }}
                     >
                         <h3 className="text-gold tracking-[0.2em] text-sm uppercase mb-4">The Philosophy</h3>
-                        <h2 className="text-4xl md:text-5xl font-serif text-sand leading-tight mb-6">
-                            Designing with <br /> <span className="text-white/50 italic">Soul & Structure</span>
+                        <h2 className="text-4xl md:text-5xl font-serif text-foreground leading-tight mb-6">
+                            Designing with <br /> <span className="text-muted italic">Soul & Structure</span>
                         </h2>
                         <div className="h-1 w-24 bg-gold mb-8" />
-                        <p className="text-white/70 text-lg leading-relaxed mb-6">
+                        <p className="text-muted text-lg leading-relaxed mb-6">
                             OgeDecor was born from a desire to bridge the gap between ancient African artistry and futuristic interior design.
                             We believe that true luxury lies in the story behind the materials, the geometry of the layout, and the emotion of the space.
                         </p>
-                        <p className="text-white/70 text-lg leading-relaxed">
+                        <p className="text-muted text-lg leading-relaxed">
                             Inspired by the fictional yet culturally rooted aesthetic of Wakanda, our designs are purely Afro-futuristic—clean lines,
                             deep textures, and a subtle infusion of heritage that feels both timeless and ahead of its time.
                         </p>
@@ -50,10 +50,10 @@ export default function BrandStory() {
                 >
                     {/* Abstract/Portrait Placeholder */}
                     <div className="absolute inset-0 bg-[url('/philosophy-bg.png')] bg-cover bg-center opacity-80" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
 
                     <div className="absolute bottom-8 left-8">
-                        <p className="text-gold font-serif text-2xl italic">"Luxury is a feeling."</p>
+                        <p className="text-[#f4d28d] font-serif text-2xl italic">"Luxury is a feeling."</p>
                         <p className="text-white/60 text-sm mt-2 uppercase tracking-widest">— Ogechi</p>
                     </div>
                 </motion.div>

@@ -39,14 +39,22 @@ const PRICE_RANGES = [
 
 interface ShopContentProps {
     initialProducts?: any[];
+    initialCategory?: string;
+    initialSearch?: string;
 }
 
-export default function ShopContent({ initialProducts = [] }: ShopContentProps) {
+export default function ShopContent({
+    initialProducts = [],
+    initialCategory = "All",
+    initialSearch = "",
+}: ShopContentProps) {
     const products = initialProducts;
     
     // Filter & Search States
-    const [selectedCategory, setSelectedCategory] = useState("All");
-    const [searchQuery, setSearchQuery] = useState("");
+    const [selectedCategory, setSelectedCategory] = useState(
+        CATEGORIES.includes(initialCategory) ? initialCategory : "All"
+    );
+    const [searchQuery, setSearchQuery] = useState(initialSearch);
     const [sortBy, setSortBy] = useState("featured");
     const [selectedPriceRange, setSelectedPriceRange] = useState(0);
     const [inStockOnly, setInStockOnly] = useState(false);
@@ -139,7 +147,7 @@ export default function ShopContent({ initialProducts = [] }: ShopContentProps) 
     };
 
     return (
-        <main className="min-h-screen bg-obsidian pt-28 sm:pt-36 pb-24 text-sand">
+        <main className="min-h-screen bg-background pt-28 sm:pt-36 pb-24 text-foreground">
             {/* Added to Bag Toast */}
             <AnimatePresence>
                 {addedToast && (
@@ -147,7 +155,7 @@ export default function ShopContent({ initialProducts = [] }: ShopContentProps) 
                         initial={{ opacity: 0, y: 50, x: "-50%" }}
                         animate={{ opacity: 1, y: 0, x: "-50%" }}
                         exit={{ opacity: 0, y: 20, x: "-50%" }}
-                        className="fixed bottom-8 left-1/2 z-50 bg-[#16161A] border border-gold/40 text-sand px-6 py-3.5 rounded-full shadow-2xl flex items-center gap-3 backdrop-blur-md"
+                        className="fixed bottom-8 left-1/2 z-50 bg-surface border border-gold/40 text-foreground px-6 py-3.5 rounded-full shadow-2xl flex items-center gap-3 backdrop-blur-md"
                     >
                         <div className="w-5 h-5 rounded-full bg-gold/20 text-gold flex items-center justify-center">
                             <Check size={12} />
@@ -167,16 +175,16 @@ export default function ShopContent({ initialProducts = [] }: ShopContentProps) 
 
             <div className="container mx-auto px-4 sm:px-6">
                 {/* Header Content */}
-                <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 sm:mb-12 pb-6 border-b border-white/10 gap-6">
+                <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 sm:mb-12 pb-6 border-b border-foreground/10 gap-6">
                     <div>
                         <div className="flex items-center gap-2 text-gold tracking-[0.25em] font-medium uppercase text-xs mb-2">
                             <Sparkles size={13} />
                             <span>Bespoke African Atelier</span>
                         </div>
-                        <h1 className="text-3xl sm:text-5xl lg:text-6xl font-serif text-white tracking-tight">
+                        <h1 className="text-3xl sm:text-5xl lg:text-6xl font-serif text-foreground tracking-tight">
                             Shop The Collection
                         </h1>
-                        <p className="text-white/60 text-xs sm:text-sm max-w-xl mt-2">
+                        <p className="text-muted text-xs sm:text-sm max-w-xl mt-2">
                             Handcrafted luxury furniture, lighting, and cultural decor pieces sculpted by master artisans.
                         </p>
                     </div>
@@ -185,7 +193,7 @@ export default function ShopContent({ initialProducts = [] }: ShopContentProps) 
                     <div className="flex items-center gap-3 self-stretch md:self-auto justify-between md:justify-end">
                         <button
                             onClick={() => setMobileFilterOpen(true)}
-                            className="lg:hidden flex items-center gap-2 bg-white/5 border border-white/10 px-4 py-2.5 rounded-xl text-xs uppercase tracking-wider text-sand hover:border-gold transition-colors"
+                            className="lg:hidden flex items-center gap-2 bg-foreground/5 border border-foreground/10 px-4 py-2.5 rounded-xl text-xs uppercase tracking-wider text-foreground hover:border-gold transition-colors"
                         >
                             <SlidersHorizontal size={14} className="text-gold" />
                             <span>Filter & Sort {hasActiveFilters && "•"}</span>
@@ -193,12 +201,12 @@ export default function ShopContent({ initialProducts = [] }: ShopContentProps) 
 
                         <div
                             onClick={() => openCart()}
-                            className="flex items-center gap-3 bg-white/5 border border-white/10 px-4 sm:px-5 py-2.5 rounded-xl hover:border-gold transition-all duration-300 shadow-lg cursor-pointer group hover:bg-white/[0.08]"
+                            className="flex items-center gap-3 bg-foreground/5 border border-foreground/10 px-4 sm:px-5 py-2.5 rounded-xl hover:border-gold transition-all duration-300 shadow-lg cursor-pointer group hover:bg-white/[0.08]"
                         >
                             <ShoppingBag className="text-gold group-hover:scale-110 transition-transform" size={18} />
                             <div className="text-left">
-                                <p className="text-[9px] uppercase tracking-widest text-white/40">Bag</p>
-                                <p className="text-sand font-bold text-xs">
+                                <p className="text-[9px] uppercase tracking-widest text-muted">Bag</p>
+                                <p className="text-foreground font-bold text-xs">
                                     {totalCartCount} {totalCartCount === 1 ? "Piece" : "Pieces"}
                                 </p>
                             </div>
@@ -209,25 +217,25 @@ export default function ShopContent({ initialProducts = [] }: ShopContentProps) 
                 {/* Main Two-Column Layout (Sidebar + Product Grid) */}
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                     {/* LEFT SIDEBAR (Desktop) */}
-                    <aside className="hidden lg:block lg:col-span-3 space-y-6 sticky top-28 bg-[#121216]/90 border border-white/10 rounded-2xl p-6 backdrop-blur-md">
+                    <aside className="hidden lg:block lg:col-span-3 space-y-6 sticky top-28 bg-surface/90 border border-foreground/10 rounded-2xl p-6 backdrop-blur-md">
                         {/* Search Input */}
                         <div>
                             <label className="text-[10px] uppercase tracking-widest text-gold font-semibold mb-2 block">
                                 Search Catalog
                             </label>
                             <div className="relative">
-                                <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-white/40" />
+                                <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
                                 <input
                                     type="text"
                                     value={searchQuery}
                                     onChange={(e) => setSearchQuery(e.target.value)}
                                     placeholder="Search pieces, materials..."
-                                    className="w-full bg-white/5 border border-white/10 rounded-xl pl-9 pr-8 py-2.5 text-xs text-sand placeholder:text-white/30 focus:border-gold focus:outline-none transition-all"
+                                    className="w-full bg-foreground/5 border border-foreground/10 rounded-xl pl-9 pr-8 py-2.5 text-xs text-foreground placeholder:text-muted focus:border-gold focus:outline-none transition-all"
                                 />
                                 {searchQuery && (
                                     <button
                                         onClick={() => setSearchQuery("")}
-                                        className="absolute right-2.5 top-1/2 -translate-y-1/2 text-white/40 hover:text-white"
+                                        className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted hover:text-foreground"
                                     >
                                         <X size={12} />
                                     </button>
@@ -244,7 +252,7 @@ export default function ShopContent({ initialProducts = [] }: ShopContentProps) 
                                 {selectedCategory !== "All" && (
                                     <button
                                         onClick={() => setSelectedCategory("All")}
-                                        className="text-[10px] text-white/40 hover:text-gold transition-colors"
+                                        className="text-[10px] text-muted hover:text-gold transition-colors"
                                     >
                                         Reset
                                     </button>
@@ -260,13 +268,13 @@ export default function ShopContent({ initialProducts = [] }: ShopContentProps) 
                                             onClick={() => setSelectedCategory(cat)}
                                             className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs transition-all duration-200 ${
                                                 isActive
-                                                    ? "bg-gold text-obsidian font-bold shadow-md shadow-gold/20"
-                                                    : "text-white/60 hover:text-sand hover:bg-white/5"
+                                                    ? "bg-gold text-on-gold font-bold shadow-md shadow-gold/20"
+                                                    : "text-muted hover:text-foreground hover:bg-foreground/5"
                                             }`}
                                         >
                                             <span className="truncate">{cat}</span>
                                             <span className={`text-[10px] px-2 py-0.5 rounded-full ${
-                                                isActive ? "bg-obsidian/20 text-obsidian" : "bg-white/5 text-white/40"
+                                                isActive ? "bg-background/20 text-on-gold" : "bg-foreground/5 text-muted"
                                             }`}>
                                                 {count}
                                             </span>
@@ -289,7 +297,7 @@ export default function ShopContent({ initialProducts = [] }: ShopContentProps) 
                                         className={`px-2.5 py-2 rounded-lg text-[11px] border transition-all text-center ${
                                             selectedPriceRange === idx
                                                 ? "border-gold bg-gold/10 text-gold font-medium"
-                                                : "border-white/5 text-white/50 hover:border-white/20 hover:text-sand"
+                                                : "border-foreground/5 text-muted hover:border-foreground/20 hover:text-foreground"
                                         }`}
                                     >
                                         {range.label}
@@ -299,7 +307,7 @@ export default function ShopContent({ initialProducts = [] }: ShopContentProps) 
                         </div>
 
                         {/* Sort & Availability */}
-                        <div className="space-y-4 pt-4 border-t border-white/10">
+                        <div className="space-y-4 pt-4 border-t border-foreground/10">
                             <div>
                                 <label className="text-[10px] uppercase tracking-widest text-gold font-semibold mb-2 block">
                                     Sort By
@@ -307,10 +315,10 @@ export default function ShopContent({ initialProducts = [] }: ShopContentProps) 
                                 <select
                                     value={sortBy}
                                     onChange={(e) => setSortBy(e.target.value)}
-                                    className="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-xs text-sand focus:border-gold focus:outline-none transition-all cursor-pointer"
+                                    className="w-full bg-foreground/5 border border-foreground/10 rounded-xl px-3 py-2 text-xs text-foreground focus:border-gold focus:outline-none transition-all cursor-pointer"
                                 >
                                     {SORT_OPTIONS.map((opt) => (
-                                        <option key={opt.value} value={opt.value} className="bg-[#16161A] text-sand">
+                                        <option key={opt.value} value={opt.value} className="bg-surface text-foreground">
                                             {opt.label}
                                         </option>
                                     ))}
@@ -318,13 +326,13 @@ export default function ShopContent({ initialProducts = [] }: ShopContentProps) 
                             </div>
 
                             {/* In-Stock Toggle */}
-                            <label className="flex items-center justify-between cursor-pointer p-2 rounded-lg hover:bg-white/5 transition-colors">
-                                <span className="text-xs text-white/70">In-Stock Only</span>
+                            <label className="flex items-center justify-between cursor-pointer p-2 rounded-lg hover:bg-foreground/5 transition-colors">
+                                <span className="text-xs text-muted">In-Stock Only</span>
                                 <input
                                     type="checkbox"
                                     checked={inStockOnly}
                                     onChange={(e) => setInStockOnly(e.target.checked)}
-                                    className="w-4 h-4 rounded border-white/20 text-gold accent-gold focus:ring-gold focus:ring-offset-0 bg-transparent cursor-pointer"
+                                    className="w-4 h-4 rounded border-foreground/20 text-gold accent-gold focus:ring-gold focus:ring-offset-0 bg-transparent cursor-pointer"
                                 />
                             </label>
                         </div>
@@ -341,7 +349,7 @@ export default function ShopContent({ initialProducts = [] }: ShopContentProps) 
                         )}
 
                         {/* Luxury Trust Indicators */}
-                        <div className="pt-4 border-t border-white/10 space-y-2.5 text-[11px] text-white/50">
+                        <div className="pt-4 border-t border-foreground/10 space-y-2.5 text-[11px] text-muted">
                             <div className="flex items-center gap-2">
                                 <Truck size={13} className="text-gold flex-shrink-0" />
                                 <span>White-Glove Delivery Available</span>
@@ -356,9 +364,9 @@ export default function ShopContent({ initialProducts = [] }: ShopContentProps) 
                     {/* RIGHT PRODUCT GRID SECTION */}
                     <section className="lg:col-span-9">
                         {/* Results Header Bar */}
-                        <div className="flex items-center justify-between mb-6 text-xs text-white/50">
+                        <div className="flex items-center justify-between mb-6 text-xs text-muted">
                             <p>
-                                Showing <strong className="text-sand">{filteredProducts.length}</strong> of {products.length} {products.length === 1 ? "piece" : "pieces"}
+                                Showing <strong className="text-foreground">{filteredProducts.length}</strong> of {products.length} {products.length === 1 ? "piece" : "pieces"}
                                 {selectedCategory !== "All" && (
                                     <span> in <strong className="text-gold">{selectedCategory}</strong></span>
                                 )}
@@ -378,22 +386,22 @@ export default function ShopContent({ initialProducts = [] }: ShopContentProps) 
                             <motion.div
                                 initial={{ opacity: 0, y: 20 }}
                                 animate={{ opacity: 1, y: 0 }}
-                                className="py-24 text-center space-y-5 bg-[#121216]/50 border border-white/5 rounded-2xl p-8"
+                                className="py-24 text-center space-y-5 bg-surface/50 border border-foreground/5 rounded-2xl p-8"
                             >
-                                <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-white/5 border border-white/10 text-gold/70">
+                                <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-foreground/5 border border-foreground/10 text-gold/70">
                                     <Package size={28} />
                                 </div>
                                 <div className="space-y-1.5">
-                                    <h2 className="text-xl font-serif text-white">
+                                    <h2 className="text-xl font-serif text-foreground">
                                         No matching pieces found
                                     </h2>
-                                    <p className="text-white/50 text-xs max-w-sm mx-auto">
+                                    <p className="text-muted text-xs max-w-sm mx-auto">
                                         We couldn't find any piece matching your active filters. Try clearing your search or switching categories.
                                     </p>
                                 </div>
                                 <button
                                     onClick={resetFilters}
-                                    className="inline-flex items-center gap-2 bg-gold text-obsidian px-5 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider hover:bg-gold-light transition-colors"
+                                    className="inline-flex items-center gap-2 bg-gold text-on-gold px-5 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider hover:bg-gold-light transition-colors"
                                 >
                                     <RotateCcw size={13} /> Reset Filters
                                 </button>
@@ -409,10 +417,10 @@ export default function ShopContent({ initialProducts = [] }: ShopContentProps) 
                                             initial={{ opacity: 0, y: 15 }}
                                             animate={{ opacity: 1, y: 0 }}
                                             transition={{ delay: Math.min(idx * 0.04, 0.3) }}
-                                            className="group bg-[#121216] border border-white/10 hover:border-gold/40 rounded-xl overflow-hidden transition-all duration-300 flex flex-col shadow-lg hover:shadow-2xl hover:shadow-gold/5"
+                                            className="group bg-surface border border-foreground/10 hover:border-gold/40 rounded-xl overflow-hidden transition-all duration-300 flex flex-col shadow-lg hover:shadow-2xl hover:shadow-gold/5"
                                         >
                                             {/* Product Thumbnail Section - Crisp, well-proportioned, clearly visible */}
-                                            <div className="relative aspect-square sm:aspect-[4/3] w-full overflow-hidden bg-[#0c0c0f] group/img flex items-center justify-center p-3 sm:p-4">
+                                            <div className="relative aspect-square sm:aspect-[4/3] w-full overflow-hidden bg-surface-muted group/img flex items-center justify-center p-3 sm:p-4">
                                                 <Link href={`/shop/${product.slug || product.id}`} className="block w-full h-full relative flex items-center justify-center">
                                                     {productIsVideo ? (
                                                         <video
@@ -436,11 +444,11 @@ export default function ShopContent({ initialProducts = [] }: ShopContentProps) 
 
                                                 {/* Top Badges (Category & In-Stock) */}
                                                 <div className="absolute top-2 left-2 flex flex-wrap gap-1 pointer-events-none">
-                                                    <span className="px-2 py-0.5 bg-black/70 backdrop-blur-md border border-white/10 text-[9px] tracking-wider uppercase font-medium rounded-full text-gold">
+                                                    <span className="px-2 py-0.5 bg-black/70 backdrop-blur-md border border-foreground/10 text-[9px] tracking-wider uppercase font-medium rounded-full text-[#f4d28d]">
                                                         {product.category}
                                                     </span>
                                                     {productIsVideo && (
-                                                        <span className="px-2 py-0.5 bg-gold/90 text-obsidian text-[9px] tracking-wider uppercase font-bold rounded-full flex items-center gap-1">
+                                                        <span className="px-2 py-0.5 bg-gold/90 text-on-gold text-[9px] tracking-wider uppercase font-bold rounded-full flex items-center gap-1">
                                                             <Play size={8} fill="currentColor" /> Video
                                                         </span>
                                                     )}
@@ -453,7 +461,7 @@ export default function ShopContent({ initialProducts = [] }: ShopContentProps) 
                                                         e.stopPropagation();
                                                         setSelectedProduct(product);
                                                     }}
-                                                    className="absolute bottom-2 right-2 p-2 bg-black/80 backdrop-blur-md rounded-full text-white/80 hover:text-gold hover:bg-black transition-all opacity-0 group-hover:opacity-100 shadow-md"
+                                                    className="absolute bottom-2 right-2 p-2 bg-black/80 backdrop-blur-md rounded-full text-white/80 hover:text-[#f4d28d] hover:bg-black transition-all opacity-0 group-hover:opacity-100 shadow-md"
                                                     title="Quick Overview"
                                                 >
                                                     <Eye size={13} />
@@ -465,7 +473,7 @@ export default function ShopContent({ initialProducts = [] }: ShopContentProps) 
                                                 <div>
                                                     <div className="flex items-start justify-between gap-1.5 mb-1">
                                                         <Link href={`/shop/${product.slug || product.id}`} className="group/title flex-1">
-                                                            <h3 className="font-serif text-xs sm:text-base text-sand group-hover/title:text-gold transition-colors line-clamp-1 font-medium">
+                                                            <h3 className="font-serif text-xs sm:text-base text-foreground group-hover/title:text-gold transition-colors line-clamp-1 font-medium">
                                                                 {product.name}
                                                             </h3>
                                                         </Link>
@@ -476,22 +484,22 @@ export default function ShopContent({ initialProducts = [] }: ShopContentProps) 
                                                             {product.formattedPrice || `$${product.price}`}
                                                         </span>
                                                         {product.compareAtPrice && product.compareAtPrice > product.price && (
-                                                            <span className="text-[10px] text-white/40 line-through">
+                                                            <span className="text-[10px] text-muted line-through">
                                                                 ${product.compareAtPrice}
                                                             </span>
                                                         )}
                                                     </div>
 
                                                     {product.subtitle && (
-                                                        <p className="text-[10px] sm:text-[11px] text-white/50 line-clamp-1 mt-1">
+                                                        <p className="text-[10px] sm:text-[11px] text-muted line-clamp-1 mt-1">
                                                             {product.subtitle}
                                                         </p>
                                                     )}
                                                 </div>
 
                                                 {/* Delivery Info & Action Buttons */}
-                                                <div className="pt-2 border-t border-white/5 space-y-2">
-                                                    <div className="flex items-center justify-between text-[10px] text-white/40">
+                                                <div className="pt-2 border-t border-foreground/5 space-y-2">
+                                                    <div className="flex items-center justify-between text-[10px] text-muted">
                                                         <span className="flex items-center gap-1 truncate">
                                                             <Truck size={10} className="text-gold flex-shrink-0" />
                                                             <span className="truncate">{product.deliveryInfo?.leadTime || "Ready to ship"}</span>
@@ -504,14 +512,14 @@ export default function ShopContent({ initialProducts = [] }: ShopContentProps) 
                                                     <div className="flex gap-1.5">
                                                         <button
                                                             onClick={() => handleAddToCart(product)}
-                                                            className="flex-1 py-2 px-2.5 bg-white/5 hover:bg-gold hover:text-obsidian text-sand border border-white/10 hover:border-gold rounded-lg text-[10px] uppercase tracking-wider font-semibold transition-all duration-200 flex items-center justify-center gap-1.5 group/btn"
+                                                            className="flex-1 py-2 px-2.5 bg-foreground/5 hover:bg-gold hover:text-on-gold text-foreground border border-foreground/10 hover:border-gold rounded-lg text-[10px] uppercase tracking-wider font-semibold transition-all duration-200 flex items-center justify-center gap-1.5 group/btn"
                                                         >
                                                             <ShoppingBag size={11} className="group-hover/btn:scale-110 transition-transform" />
                                                             <span>Add to Bag</span>
                                                         </button>
                                                         <Link
                                                             href={`/shop/${product.slug || product.id}`}
-                                                            className="py-2 px-2.5 bg-white/5 hover:bg-white/10 text-white/70 hover:text-white border border-white/5 rounded-lg text-[10px] uppercase tracking-wider transition-all flex items-center justify-center"
+                                                            className="py-2 px-2.5 bg-foreground/5 hover:bg-foreground/10 text-muted hover:text-foreground border border-foreground/5 rounded-lg text-[10px] uppercase tracking-wider transition-all flex items-center justify-center"
                                                             title="View piece"
                                                         >
                                                             <ArrowRight size={11} />
@@ -544,16 +552,16 @@ export default function ShopContent({ initialProducts = [] }: ShopContentProps) 
                             animate={{ x: 0 }}
                             exit={{ x: "100%" }}
                             transition={{ type: "tween", duration: 0.3 }}
-                            className="fixed inset-y-0 right-0 w-full max-w-xs bg-[#121216] border-l border-white/10 p-6 flex flex-col justify-between z-10 overflow-y-auto"
+                            className="fixed inset-y-0 right-0 w-full max-w-xs bg-surface border-l border-foreground/10 p-6 flex flex-col justify-between z-10 overflow-y-auto"
                         >
                             <div className="space-y-6">
-                                <div className="flex items-center justify-between pb-4 border-b border-white/10">
-                                    <span className="font-serif text-lg text-sand flex items-center gap-2">
+                                <div className="flex items-center justify-between pb-4 border-b border-foreground/10">
+                                    <span className="font-serif text-lg text-foreground flex items-center gap-2">
                                         <SlidersHorizontal size={16} className="text-gold" /> Filter & Sort
                                     </span>
                                     <button
                                         onClick={() => setMobileFilterOpen(false)}
-                                        className="p-1 text-white/50 hover:text-white"
+                                        className="p-1 text-muted hover:text-foreground"
                                     >
                                         <X size={18} />
                                     </button>
@@ -569,7 +577,7 @@ export default function ShopContent({ initialProducts = [] }: ShopContentProps) 
                                         value={searchQuery}
                                         onChange={(e) => setSearchQuery(e.target.value)}
                                         placeholder="Search pieces..."
-                                        className="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-xs text-sand focus:border-gold focus:outline-none"
+                                        className="w-full bg-foreground/5 border border-foreground/10 rounded-xl px-3 py-2 text-xs text-foreground focus:border-gold focus:outline-none"
                                     />
                                 </div>
 
@@ -585,8 +593,8 @@ export default function ShopContent({ initialProducts = [] }: ShopContentProps) 
                                                 onClick={() => setSelectedCategory(cat)}
                                                 className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs ${
                                                     selectedCategory === cat
-                                                        ? "bg-gold text-obsidian font-bold"
-                                                        : "text-white/60 hover:bg-white/5"
+                                                        ? "bg-gold text-on-gold font-bold"
+                                                        : "text-muted hover:bg-foreground/5"
                                                 }`}
                                             >
                                                 <span>{cat}</span>
@@ -609,7 +617,7 @@ export default function ShopContent({ initialProducts = [] }: ShopContentProps) 
                                                 className={`p-2 rounded-lg text-xs border text-center ${
                                                     selectedPriceRange === idx
                                                         ? "border-gold bg-gold/10 text-gold font-medium"
-                                                        : "border-white/10 text-white/50"
+                                                        : "border-foreground/10 text-muted"
                                                 }`}
                                             >
                                                 {range.label}
@@ -626,10 +634,10 @@ export default function ShopContent({ initialProducts = [] }: ShopContentProps) 
                                     <select
                                         value={sortBy}
                                         onChange={(e) => setSortBy(e.target.value)}
-                                        className="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-xs text-sand focus:border-gold focus:outline-none"
+                                        className="w-full bg-foreground/5 border border-foreground/10 rounded-xl px-3 py-2 text-xs text-foreground focus:border-gold focus:outline-none"
                                     >
                                         {SORT_OPTIONS.map((opt) => (
-                                            <option key={opt.value} value={opt.value} className="bg-[#16161A]">
+                                            <option key={opt.value} value={opt.value} className="bg-surface">
                                                 {opt.label}
                                             </option>
                                         ))}
@@ -637,17 +645,17 @@ export default function ShopContent({ initialProducts = [] }: ShopContentProps) 
                                 </div>
                             </div>
 
-                            <div className="pt-6 border-t border-white/10 space-y-2">
+                            <div className="pt-6 border-t border-foreground/10 space-y-2">
                                 <button
                                     onClick={() => setMobileFilterOpen(false)}
-                                    className="w-full py-3 bg-gold text-obsidian font-bold text-xs uppercase tracking-wider rounded-xl"
+                                    className="w-full py-3 bg-gold text-on-gold font-bold text-xs uppercase tracking-wider rounded-xl"
                                 >
                                     Show {filteredProducts.length} Results
                                 </button>
                                 {hasActiveFilters && (
                                     <button
                                         onClick={resetFilters}
-                                        className="w-full py-2.5 border border-white/10 text-white/60 hover:text-white text-xs uppercase tracking-wider rounded-xl"
+                                        className="w-full py-2.5 border border-foreground/10 text-muted hover:text-foreground text-xs uppercase tracking-wider rounded-xl"
                                     >
                                         Clear All
                                     </button>
@@ -674,27 +682,27 @@ export default function ShopContent({ initialProducts = [] }: ShopContentProps) 
                             initial={{ opacity: 0, scale: 0.95, y: 20 }}
                             animate={{ opacity: 1, scale: 1, y: 0 }}
                             exit={{ opacity: 0, scale: 0.95, y: 20 }}
-                            className="relative w-full max-w-2xl bg-[#121215] border border-gold/30 rounded-2xl p-6 md:p-8 shadow-2xl z-10 space-y-6 max-h-[90vh] overflow-y-auto"
+                            className="relative w-full max-w-2xl bg-surface border border-gold/30 rounded-2xl p-6 md:p-8 shadow-2xl z-10 space-y-6 max-h-[90vh] overflow-y-auto"
                         >
                             <div className="flex justify-between items-start">
                                 <div>
                                     <span className="text-[10px] uppercase tracking-widest text-gold font-medium">
                                         {selectedProduct.category}
                                     </span>
-                                    <h2 className="font-serif text-2xl sm:text-3xl text-sand mt-1">{selectedProduct.name}</h2>
+                                    <h2 className="font-serif text-2xl sm:text-3xl text-foreground mt-1">{selectedProduct.name}</h2>
                                     <p className="text-xl font-serif text-gold mt-1">
                                         {selectedProduct.formattedPrice || `$${selectedProduct.price}`}
                                     </p>
                                 </div>
                                 <button
                                     onClick={() => setSelectedProduct(null)}
-                                    className="p-2 text-white/50 hover:text-white rounded-full hover:bg-white/5"
+                                    className="p-2 text-muted hover:text-foreground rounded-full hover:bg-foreground/5"
                                 >
                                     <X size={20} />
                                 </button>
                             </div>
 
-                            <div className="aspect-[4/3] sm:aspect-video w-full rounded-xl overflow-hidden bg-[#0c0c0f] border border-white/5 flex items-center justify-center p-3 sm:p-4">
+                            <div className="aspect-[4/3] sm:aspect-video w-full rounded-xl overflow-hidden bg-surface-muted border border-foreground/5 flex items-center justify-center p-3 sm:p-4">
                                 {isVideo(selectedProduct.image) ? (
                                     <video
                                         src={selectedProduct.image}
@@ -710,19 +718,19 @@ export default function ShopContent({ initialProducts = [] }: ShopContentProps) 
                                 )}
                             </div>
 
-                            <p className="text-xs sm:text-sm text-white/70 leading-relaxed">
+                            <p className="text-xs sm:text-sm text-muted leading-relaxed">
                                 {selectedProduct.description}
                             </p>
 
                             {/* Specifications Grid */}
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 py-3 border-y border-white/10 text-xs">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 py-3 border-y border-foreground/10 text-xs">
                                 <div>
-                                    <span className="text-white/40 block mb-0.5">Materials:</span>
-                                    <span className="text-sand">{selectedProduct.materials || "Natural Mahogany, Brass Accents"}</span>
+                                    <span className="text-muted block mb-0.5">Materials:</span>
+                                    <span className="text-foreground">{selectedProduct.materials || "Natural Mahogany, Brass Accents"}</span>
                                 </div>
                                 <div>
-                                    <span className="text-white/40 block mb-0.5">Lead Time:</span>
-                                    <span className="text-sand">{selectedProduct.deliveryInfo?.leadTime || "2-3 business days"}</span>
+                                    <span className="text-muted block mb-0.5">Lead Time:</span>
+                                    <span className="text-foreground">{selectedProduct.deliveryInfo?.leadTime || "2-3 business days"}</span>
                                 </div>
                             </div>
 
@@ -730,7 +738,7 @@ export default function ShopContent({ initialProducts = [] }: ShopContentProps) 
                                 <Link
                                     href={`/shop/${selectedProduct.slug || selectedProduct.id}`}
                                     onClick={() => setSelectedProduct(null)}
-                                    className="py-3 px-5 bg-white/5 hover:bg-white/10 text-sand border border-white/10 hover:border-gold rounded-xl uppercase tracking-wider text-xs font-medium flex items-center justify-center gap-2 transition-all order-2 sm:order-1"
+                                    className="py-3 px-5 bg-foreground/5 hover:bg-foreground/10 text-foreground border border-foreground/10 hover:border-gold rounded-xl uppercase tracking-wider text-xs font-medium flex items-center justify-center gap-2 transition-all order-2 sm:order-1"
                                 >
                                     <span>Full Piece Details</span>
                                     <ArrowRight size={14} />
@@ -740,7 +748,7 @@ export default function ShopContent({ initialProducts = [] }: ShopContentProps) 
                                         handleAddToCart(selectedProduct);
                                         setSelectedProduct(null);
                                     }}
-                                    className="flex-1 py-3 bg-gold text-obsidian font-bold tracking-wider uppercase text-xs rounded-xl hover:bg-gold-light transition-all flex items-center justify-center gap-2 shadow-lg shadow-gold/20 order-1 sm:order-2"
+                                    className="flex-1 py-3 bg-gold text-on-gold font-bold tracking-wider uppercase text-xs rounded-xl hover:bg-gold-light transition-all flex items-center justify-center gap-2 shadow-lg shadow-gold/20 order-1 sm:order-2"
                                 >
                                     <ShoppingBag size={15} />
                                     <span>Add Piece to Bag</span>

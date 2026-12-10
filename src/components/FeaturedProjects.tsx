@@ -51,9 +51,9 @@ export default function FeaturedProjects() {
                 <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-10 sm:mb-16">
                     <div>
                         <h3 className="text-gold tracking-[0.2em] text-xs sm:text-sm uppercase mb-2 sm:mb-4">Selected Works</h3>
-                        <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif text-sand">Our Portfolio</h2>
+                        <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif text-foreground">Our Portfolio</h2>
                     </div>
-                    <Link href="/projects" className="group flex items-center gap-2 text-white/60 hover:text-gold transition-colors mt-4 md:mt-0 text-xs sm:text-sm uppercase tracking-wider font-medium">
+                    <Link href="/projects" className="group flex items-center gap-2 text-muted hover:text-gold transition-colors mt-4 md:mt-0 text-xs sm:text-sm uppercase tracking-wider font-medium">
                         <span>View All Projects</span>
                         <ArrowUpRight size={16} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
                     </Link>
@@ -81,7 +81,7 @@ export default function FeaturedProjects() {
                                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent group-hover:from-black/90 transition-colors duration-300" />
 
                                     <div className="absolute bottom-0 left-0 right-0 p-3.5 sm:p-6 md:p-8">
-                                        <p className="text-gold text-[9px] sm:text-xs uppercase tracking-wider sm:tracking-widest mb-1 sm:mb-2 opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-300">
+                                        <p className="text-[#f4d28d] text-[9px] sm:text-xs uppercase tracking-wider sm:tracking-widest mb-1 sm:mb-2 opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-300">
                                             {project.category}
                                         </p>
                                         <h3 className="text-sm sm:text-xl md:text-2xl font-serif text-white line-clamp-1">{project.title}</h3>

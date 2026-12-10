@@ -10,8 +10,22 @@ export const metadata: Metadata = {
 
 export const dynamic = "force-dynamic";
 
-export default async function ShopPage() {
-    const initialProducts = await getShopProducts();
-    return <ShopContent initialProducts={initialProducts} />;
+export default async function ShopPage({
+    searchParams,
+}: {
+    searchParams: Promise<{ category?: string | string[]; q?: string | string[] }>;
+}) {
+    const [initialProducts, { category, q }] = await Promise.all([getShopProducts(), searchParams]);
+    const initialCategory = typeof category === "string" ? category : undefined;
+    const initialSearch = typeof q === "string" ? q : undefined;
+
+    return (
+        <ShopContent
+            key={JSON.stringify([initialCategory, initialSearch])}
+            initialProducts={initialProducts}
+            initialCategory={initialCategory}
+            initialSearch={initialSearch}
+        />
+    );
 }
 

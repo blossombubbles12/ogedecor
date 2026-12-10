@@ -33,9 +33,9 @@ export default async function ProjectDetailsPage({ params }: { params: Promise<{
         // Fallback for mock data or 404
         if (["1", "2", "3", "4"].includes(id)) {
             return (
-                <div className="min-h-screen bg-obsidian flex flex-col items-center justify-center text-center p-6">
+                <div className="min-h-screen bg-background flex flex-col items-center justify-center text-center p-6">
                     <h1 className="text-4xl font-serif text-gold mb-4">Sample Project</h1>
-                    <p className="text-white/60 mb-8">This is a placeholder for a sample project. Add a real project via the admin dashboard to see the full details page.</p>
+                    <p className="text-muted mb-8">This is a placeholder for a sample project. Add a real project via the admin dashboard to see the full details page.</p>
                     <Link href="/" className="text-gold flex items-center gap-2 hover:underline">
                         <ArrowLeft size={16} /> Back to Home
                     </Link>
@@ -49,28 +49,28 @@ export default async function ProjectDetailsPage({ params }: { params: Promise<{
     const mediaItems = Array.isArray(media) ? media : [];
 
     return (
-        <div className="min-h-screen bg-obsidian text-sand">
+        <div className="min-h-screen bg-background text-foreground">
             {/* Project Hero */}
-            <section className="relative h-[70vh] w-full overflow-hidden">
+            <section className="relative h-[70vh] w-full overflow-hidden bg-obsidian text-white">
                 <div
                     className="absolute inset-0 bg-cover bg-center"
                     style={{ backgroundImage: `url(${mediaItems[0]?.url})` }}
                 />
                 <div className="absolute inset-0 bg-black/40" />
-                <div className="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
 
                 <div className="absolute bottom-12 left-0 right-0">
                     <div className="container mx-auto px-6">
-                        <Link href="/" className="inline-flex items-center gap-2 text-gold text-sm uppercase tracking-widest mb-8 hover:text-white transition-colors">
+                        <Link href="/" className="inline-flex items-center gap-2 text-[#f4d28d] text-sm uppercase tracking-widest mb-8 hover:text-white transition-colors">
                             <ArrowLeft size={16} /> Portfolio
                         </Link>
                         <h1 className="text-5xl md:text-7xl font-serif mb-4">{title}</h1>
                         <div className="flex flex-wrap gap-6 text-sm uppercase tracking-widest text-white/60">
                             <span className="flex items-center gap-2">
-                                <Tag size={16} className="text-gold" /> {category}
+                                <Tag size={16} className="text-[#f4d28d]" /> {category}
                             </span>
                             <span className="flex items-center gap-2">
-                                <Calendar size={16} className="text-gold" /> {new Date(completionDate).toLocaleDateString('en-US', { year: 'numeric', month: 'long' })}
+                                <Calendar size={16} className="text-[#f4d28d]" /> {new Date(completionDate).toLocaleDateString('en-US', { year: 'numeric', month: 'long' })}
                             </span>
                         </div>
                     </div>
@@ -86,7 +86,7 @@ export default async function ProjectDetailsPage({ params }: { params: Promise<{
                             <div className="h-1 w-12 bg-gold mb-8" />
                         </div>
                         <div className="lg:col-span-8">
-                            <p className="text-xl leading-relaxed text-white/70 whitespace-pre-wrap">
+                            <p className="text-xl leading-relaxed text-muted whitespace-pre-wrap">
                                 {description}
                             </p>
                         </div>
@@ -120,12 +120,12 @@ export default async function ProjectDetailsPage({ params }: { params: Promise<{
             </section>
 
             {/* Navigation */}
-            <section className="py-24 border-t border-white/10">
+            <section className="py-24 border-t border-foreground/10">
                 <div className="container mx-auto px-6 text-center">
-                    <p className="text-white/40 mb-8 uppercase tracking-widest text-xs">Interested in a similar project?</p>
+                    <p className="text-muted mb-8 uppercase tracking-widest text-xs">Interested in a similar project?</p>
                     <Link
                         href="/contact"
-                        className="inline-block border border-gold text-gold px-12 py-4 font-bold tracking-widest uppercase hover:bg-gold hover:text-obsidian transition-all duration-300"
+                        className="inline-block border border-gold text-gold px-12 py-4 font-bold tracking-widest uppercase hover:bg-gold hover:text-on-gold transition-all duration-300"
                     >
                         Book a Consultation
                     </Link>

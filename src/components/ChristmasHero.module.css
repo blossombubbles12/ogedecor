@@ -1,0 +1,97 @@
+.hero {
+  display: grid;
+  max-width: 1500px;
+  margin: clamp(5.25rem, 8vw, 6.5rem) auto 0;
+  width: calc(100% - clamp(2rem, 5vw, 5rem));
+  background: #f0eade;
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  align-self: stretch;
+  justify-content: center;
+  padding: clamp(1.5rem, 4vw, 3.75rem);
+  border-inline-start: 4px solid #782f3b;
+}
+
+.heading {
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: clamp(2rem, 8vw, 4.5rem);
+  line-height: 1.06;
+  letter-spacing: -0.045em;
+  color: #233e32;
+}
+
+.heading em {
+  display: block;
+  font-weight: inherit;
+  color: #782f3b;
+}
+
+.description {
+  max-width: 30ch;
+  margin-block: 0.9rem 1.25rem;
+  color: #534b43;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.shopLink {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 1rem;
+  background: #233e32;
+  color: #fffaf0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: background-color 160ms ease;
+}
+
+.shopLink:hover {
+  background: #345747;
+}
+
+.shopLink:focus-visible {
+  outline: 2px solid #782f3b;
+  outline-offset: 4px;
+}
+
+.scene {
+  position: relative;
+  aspect-ratio: 1.12;
+  background: #dfd1bd;
+}
+
+.photo {
+  object-fit: cover;
+  object-position: center 62%;
+}
+
+@media (min-width: 600px) and (max-width: 899px) {
+  .scene {
+    aspect-ratio: 1.4;
+  }
+}
+
+@media (min-width: 900px) {
+  .hero {
+    grid-template-columns: minmax(0, 0.84fr) minmax(0, 1fr);
+  }
+
+  .heading {
+    font-size: clamp(2.75rem, 5.3vw, 5.5rem);
+  }
+
+  .description {
+    margin-block: 1.4rem 1.75rem;
+  }
+
+  .scene {
+    aspect-ratio: 1.25;
+    min-height: 460px;
+  }
+}

@@ -42,7 +42,7 @@ export default function PortfolioContent() {
     }, [activeCategory, projects]);
 
     return (
-        <main className="min-h-screen bg-obsidian pt-32 pb-24">
+        <main className="min-h-screen bg-background pt-32 pb-24">
             <div className="container mx-auto px-6">
                 {/* Header */}
                 <div className="text-center mb-16">
@@ -57,7 +57,7 @@ export default function PortfolioContent() {
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.1 }}
-                        className="text-5xl md:text-7xl lg:text-8xl font-serif text-sand mb-8"
+                        className="text-5xl md:text-7xl lg:text-8xl font-serif text-foreground mb-8"
                     >
                         The Portfolio
                     </motion.h1>
@@ -76,8 +76,8 @@ export default function PortfolioContent() {
                             key={category}
                             onClick={() => setActiveCategory(category)}
                             className={`px-6 py-2 rounded-full border text-sm uppercase tracking-widest transition-all duration-300 ${activeCategory === category
-                                ? "bg-gold border-gold text-obsidian font-bold"
-                                : "border-white/10 text-white/40 hover:border-gold/50 hover:text-gold"
+                                ? "bg-gold border-gold text-on-gold font-bold"
+                                : "border-foreground/10 text-muted hover:border-gold/50 hover:text-gold"
                                 }`}
                         >
                             {category}
@@ -118,12 +118,12 @@ export default function PortfolioContent() {
                                         <div className="absolute inset-0 bg-black/30 group-hover:bg-black/60 transition-colors duration-500" />
 
                                         <div className="absolute inset-0 p-8 flex flex-col justify-end translate-y-8 group-hover:translate-y-0 transition-transform duration-500">
-                                            <span className="text-gold text-xs font-bold uppercase tracking-[0.3em] mb-4 opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">{project.category}</span>
+                                            <span className="text-[#f4d28d] text-xs font-bold uppercase tracking-[0.3em] mb-4 opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">{project.category}</span>
                                             <h3 className="text-3xl font-serif text-white mb-6 leading-tight">{project.title}</h3>
 
                                             <Link
                                                 href={`/projects/${project.id}`}
-                                                className="inline-flex items-center gap-3 text-white border-b border-white/20 pb-2 self-start hover:border-gold hover:text-gold transition-all duration-300"
+                                                className="inline-flex items-center gap-3 text-foreground border-b border-foreground/20 pb-2 self-start hover:border-gold hover:text-gold transition-all duration-300"
                                             >
                                                 <span className="text-sm uppercase tracking-widest">Explore Project</span>
                                                 <ArrowUpRight size={18} />
@@ -131,7 +131,7 @@ export default function PortfolioContent() {
                                         </div>
 
                                         {/* Decorative Overlay */}
-                                        <div className="absolute top-8 right-8 w-12 h-12 border border-white/10 group-hover:border-gold/50 transition-colors duration-500 flex items-center justify-center opacity-0 group-hover:opacity-100 translate-x-4 group-hover:translate-x-0 transition-transform">
+                                        <div className="absolute top-8 right-8 w-12 h-12 border border-foreground/10 group-hover:border-gold/50 transition-colors duration-500 flex items-center justify-center opacity-0 group-hover:opacity-100 translate-x-4 group-hover:translate-x-0 transition-transform">
                                             <ArrowUpRight className="text-gold" size={20} />
                                         </div>
                                     </motion.div>
@@ -143,7 +143,7 @@ export default function PortfolioContent() {
 
                 {filteredProjects.length === 0 && !loading && (
                     <div className="text-center py-24">
-                        <p className="text-white/40 font-serif italic text-2xl">No projects found in this collection.</p>
+                        <p className="text-muted font-serif italic text-2xl">No projects found in this collection.</p>
                         <button onClick={() => setActiveCategory("All")} className="mt-8 text-gold uppercase tracking-[0.3em] text-xs hover:underline">Reset Filters</button>
                     </div>
                 )}

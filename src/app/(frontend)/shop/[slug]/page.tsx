@@ -45,19 +45,19 @@ export default async function ProductDetailPage({ params }: Props) {
 
     if (!product) {
         return (
-            <main className="min-h-[80vh] bg-obsidian text-sand flex items-center justify-center px-6 pt-32">
+            <main className="min-h-[80vh] bg-background text-foreground flex items-center justify-center px-6 pt-32">
                 <div className="max-w-md text-center space-y-6">
                     <span className="text-gold tracking-[0.25em] text-xs uppercase font-bold flex items-center justify-center gap-2">
                         <Sparkles size={14} /> Catalog Archival
                     </span>
-                    <h1 className="text-4xl font-serif text-white">Piece Not Located</h1>
-                    <p className="text-white/60 text-sm leading-relaxed">
+                    <h1 className="text-4xl font-serif text-foreground">Piece Not Located</h1>
+                    <p className="text-muted text-sm leading-relaxed">
                         This exclusive piece may have been acquired, retired from our current collection, or cataloged under a new reference.
                     </p>
                     <div className="pt-4">
                         <Link
                             href="/shop"
-                            className="inline-flex items-center gap-2 bg-gold text-obsidian px-8 py-3.5 rounded-xl font-bold uppercase tracking-widest text-xs hover:bg-gold-light transition-all shadow-xl shadow-gold/20"
+                            className="inline-flex items-center gap-2 bg-gold text-on-gold px-8 py-3.5 rounded-xl font-bold uppercase tracking-widest text-xs hover:bg-gold-light transition-all shadow-xl shadow-gold/20"
                         >
                             <ArrowLeft size={14} />
                             <span>Explore Active Collection</span>

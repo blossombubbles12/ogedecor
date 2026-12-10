@@ -30,14 +30,14 @@ export default function NavBar() {
     return (
         <>
             <header
-                className="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-[#0e0e12]/95 backdrop-blur-md border-b border-white/10 py-3.5 sm:py-4 shadow-2xl"
+                className="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-surface/95 backdrop-blur-md border-b border-foreground/10 py-3.5 sm:py-4 "
             >
                 <div className="container mx-auto px-4 sm:px-6 flex items-center justify-between">
                     <Link href="/" className="flex items-center">
                         <img
                             src="/ogedecor.png"
                             alt="OgeDecor Logo"
-                            className="h-10 w-auto object-contain"
+                            className="h-10 w-auto object-contain brand-wordmark"
                         />
                     </Link>
 
@@ -59,7 +59,7 @@ export default function NavBar() {
                         >
                             <ShoppingBag size={20} className="group-hover:scale-105 transition-transform" />
                             {totalCount > 0 && (
-                                <span className="absolute -top-1 -right-1 bg-gold text-obsidian text-[10px] font-bold min-w-[16px] h-4 px-1 flex items-center justify-center rounded-full shadow-md animate-pulse">
+                                <span className="absolute -top-1 -right-1 bg-gold text-on-gold text-[10px] font-bold min-w-[16px] h-4 px-1 flex items-center justify-center rounded-full shadow-md animate-pulse">
                                     {totalCount}
                                 </span>
                             )}
@@ -75,13 +75,13 @@ export default function NavBar() {
                         >
                             <ShoppingBag size={20} />
                             {totalCount > 0 && (
-                                <span className="absolute -top-1 -right-1 bg-gold text-obsidian text-[10px] font-bold min-w-[16px] h-4 px-1 flex items-center justify-center rounded-full shadow-md animate-pulse">
+                                <span className="absolute -top-1 -right-1 bg-gold text-on-gold text-[10px] font-bold min-w-[16px] h-4 px-1 flex items-center justify-center rounded-full shadow-md animate-pulse">
                                     {totalCount}
                                 </span>
                             )}
                         </button>
                         <button onClick={() => setIsMobileMenuOpen(true)}>
-                            <Menu size={24} className="text-sand" />
+                            <Menu size={24} className="text-foreground" />
                         </button>
                     </div>
                 </div>
@@ -95,11 +95,11 @@ export default function NavBar() {
                         animate={{ opacity: 1, x: 0 }}
                         exit={{ opacity: 0, x: "100%" }}
                         transition={{ type: "tween", duration: 0.4 }}
-                        className="fixed inset-0 z-[60] bg-obsidian flex flex-col items-center justify-center space-y-8"
+                        className="fixed inset-0 z-[60] bg-background flex flex-col items-center justify-center space-y-8"
                     >
                         <button
                             onClick={() => setIsMobileMenuOpen(false)}
-                            className="absolute top-6 right-6 text-sand hover:text-gold"
+                            className="absolute top-6 right-6 text-foreground hover:text-gold"
                         >
                             <X size={32} />
                         </button>
@@ -109,7 +109,7 @@ export default function NavBar() {
                                 key={link.name}
                                 href={link.href}
                                 onClick={() => setIsMobileMenuOpen(false)}
-                                className="text-2xl font-serif text-sand hover:text-gold tracking-widest"
+                                className="text-2xl font-serif text-foreground hover:text-gold tracking-widest"
                             >
                                 {link.name}
                             </Link>

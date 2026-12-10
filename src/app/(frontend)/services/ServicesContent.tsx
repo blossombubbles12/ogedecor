@@ -71,11 +71,11 @@ const designProcess = [
 
 export default function ServicesContent() {
     return (
-        <main className="min-h-screen bg-obsidian text-sand overflow-x-hidden">
+        <main className="min-h-screen bg-background text-foreground overflow-x-hidden">
             {/* Hero Section */}
             <section className="relative h-[60vh] flex items-center justify-center text-center px-6">
                 <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=2000')] bg-cover bg-fixed opacity-20" />
-                <div className="absolute inset-0 bg-gradient-to-b from-obsidian/0 via-obsidian to-obsidian" />
+                <div className="absolute inset-0 bg-gradient-to-b from-background/0 via-background to-background" />
 
                 <div className="relative z-10 max-w-4xl mx-auto">
                     <motion.h3
@@ -89,7 +89,7 @@ export default function ServicesContent() {
                         initial={{ opacity: 0, y: 30 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.1 }}
-                        className="text-6xl md:text-8xl font-serif text-white mb-8"
+                        className="text-6xl md:text-8xl font-serif text-foreground mb-8"
                     >
                         Our Services
                     </motion.h1>
@@ -97,7 +97,7 @@ export default function ServicesContent() {
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         transition={{ delay: 0.3 }}
-                        className="text-lg md:text-xl text-white/50 max-w-2xl mx-auto leading-relaxed"
+                        className="text-lg md:text-xl text-muted max-w-2xl mx-auto leading-relaxed"
                     >
                         Curating spaces that bridge the gap between ancestral inspiration and futuristic luxury.
                     </motion.p>
@@ -133,9 +133,9 @@ export default function ServicesContent() {
                                 viewport={{ once: true }}
                                 className="w-full lg:w-1/2 space-y-8"
                             >
-                                <h2 className="text-4xl md:text-5xl font-serif text-white">{service.title}</h2>
+                                <h2 className="text-4xl md:text-5xl font-serif text-foreground">{service.title}</h2>
                                 <div className="h-1 w-20 bg-gold" />
-                                <p className="text-lg text-white/60 leading-relaxed italic">
+                                <p className="text-lg text-muted leading-relaxed italic">
                                     "{service.desc}"
                                 </p>
 
@@ -150,7 +150,7 @@ export default function ServicesContent() {
 
                                 <Link
                                     href="/contact"
-                                    className="inline-flex items-center gap-4 text-gold border-b border-gold/30 pb-2 hover:border-gold hover:text-white transition-all transform hover:translate-x-2"
+                                    className="inline-flex items-center gap-4 text-gold border-b border-gold/30 pb-2 hover:border-gold hover:text-foreground transition-all transform hover:translate-x-2"
                                 >
                                     <span className="font-bold uppercase tracking-widest text-sm">Start this Journey</span>
                                     <ArrowRight size={20} />
@@ -162,16 +162,16 @@ export default function ServicesContent() {
             </section>
 
             {/* Design Process Section */}
-            <section className="py-32 bg-black/40 border-y border-white/5 overflow-hidden">
+            <section className="py-32 bg-surface-muted border-y border-foreground/5 overflow-hidden">
                 <div className="container mx-auto px-6">
                     <div className="text-center mb-24">
                         <h3 className="text-gold tracking-[0.3em] uppercase text-sm mb-4 font-bold">The Alchemy of Design</h3>
-                        <h2 className="text-5xl md:text-7xl font-serif text-white">Our Process</h2>
+                        <h2 className="text-5xl md:text-7xl font-serif text-foreground">Our Process</h2>
                     </div>
 
                     <div className="relative">
                         {/* Desktop Connector Line */}
-                        <div className="hidden lg:block absolute top-[60px] left-0 w-full h-[1px] bg-white/10" />
+                        <div className="hidden lg:block absolute top-[60px] left-0 w-full h-[1px] bg-foreground/10" />
 
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 lg:gap-8">
                             {designProcess.map((step, idx) => (
@@ -183,13 +183,13 @@ export default function ServicesContent() {
                                     viewport={{ once: true }}
                                     className="relative z-10 flex flex-col items-center lg:items-start group"
                                 >
-                                    <div className="w-16 h-16 bg-obsidian border border-white/10 rounded-full flex items-center justify-center mb-8 group-hover:border-gold group-hover:bg-gold/5 transition-all duration-500">
+                                    <div className="w-16 h-16 bg-background border border-foreground/10 rounded-full flex items-center justify-center mb-8 group-hover:border-gold group-hover:bg-gold/5 transition-all duration-500">
                                         <step.icon size={24} className="text-gold" />
                                     </div>
 
                                     <span className="text-gold font-bold tracking-widest text-xs mb-4 uppercase">Phase {step.step}</span>
-                                    <h4 className="text-2xl font-serif text-white mb-4">{step.title}</h4>
-                                    <p className="text-sm text-white/40 leading-relaxed text-center lg:text-left">
+                                    <h4 className="text-2xl font-serif text-foreground mb-4">{step.title}</h4>
+                                    <p className="text-sm text-muted leading-relaxed text-center lg:text-left">
                                         {step.content}
                                     </p>
                                 </motion.div>
@@ -202,13 +202,13 @@ export default function ServicesContent() {
             {/* Call to Action */}
             <section className="py-32 text-center">
                 <div className="container mx-auto px-6">
-                    <h2 className="text-4xl md:text-6xl font-serif text-white mb-8">Ready to transform your space?</h2>
-                    <p className="text-xl text-white/50 mb-12 max-w-2xl mx-auto">
+                    <h2 className="text-4xl md:text-6xl font-serif text-foreground mb-8">Ready to transform your space?</h2>
+                    <p className="text-xl text-muted mb-12 max-w-2xl mx-auto">
                         Book a private curation session and let’s discuss how we can bring your vision into reality.
                     </p>
                     <Link
                         href="/contact"
-                        className="inline-block bg-gold text-obsidian px-12 py-5 font-bold uppercase tracking-widest text-sm hover:bg-white transition-all transform hover:scale-105 shadow-2xl"
+                        className="inline-block bg-gold text-on-gold px-12 py-5 font-bold uppercase tracking-widest text-sm hover:bg-white transition-all transform hover:scale-105 shadow-2xl"
                     >
                         Book a Consultation
                     </Link>

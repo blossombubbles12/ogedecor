@@ -21,7 +21,7 @@ export default function InspirationGallery() {
             <div className="container mx-auto px-3 sm:px-6">
                 <div className="text-center mb-10 sm:mb-16">
                     <h3 className="text-gold tracking-[0.2em] text-xs sm:text-sm uppercase mb-2 sm:mb-4">Moodboard</h3>
-                    <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif text-sand">Inspiration Gallery</h2>
+                    <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif text-foreground">Inspiration Gallery</h2>
                 </div>
 
                 {/* Masonry CSS Grid - 2 columns on Mobile, 2 on MD, 3 on LG */}
@@ -55,7 +55,7 @@ export default function InspirationGallery() {
                         className="fixed inset-0 z-[70] bg-black/90 backdrop-blur-sm flex items-center justify-center p-4"
                         onClick={() => setSelectedImage(null)}
                     >
-                        <button className="absolute top-6 right-6 text-white hover:text-gold transition-colors">
+                        <button className="absolute top-6 right-6 text-white hover:text-[#f4d28d] transition-colors">
                             <X size={32} />
                         </button>
                         <motion.img
@@ -63,7 +63,7 @@ export default function InspirationGallery() {
                             animate={{ scale: 1 }}
                             src={selectedImage}
                             alt="Full screen inspiration"
-                            className="max-w-full max-h-[90vh] object-contain shadow-2xl border-4 border-white/10"
+                            className="max-w-full max-h-[90vh] object-contain shadow-2xl border-4 border-foreground/10"
                             onClick={(e) => e.stopPropagation()} // Prevent closing when clicking image
                         />
                     </motion.div>

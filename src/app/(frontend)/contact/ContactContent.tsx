@@ -132,7 +132,7 @@ I'm looking forward to discussing this project with you!`;
     const progress = (currentStep / (steps.length - 2)) * 100;
 
     return (
-        <main className="min-h-screen bg-obsidian text-sand flex flex-col relative overflow-hidden">
+        <main className="min-h-screen bg-background text-foreground flex flex-col relative overflow-hidden">
             {/* Dynamic Background Pattern */}
             <div className="absolute inset-0 opacity-[0.03] pointer-events-none">
                 <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
@@ -147,7 +147,7 @@ I'm looking forward to discussing this project with you!`;
 
             {/* Progress Bar */}
             {currentStep > 0 && currentStep < steps.length - 1 && (
-                <div className="fixed top-0 left-0 w-full h-1 bg-white/5 z-50">
+                <div className="fixed top-0 left-0 w-full h-1 bg-foreground/5 z-50">
                     <motion.div
                         className="h-full bg-gold"
                         initial={{ width: 0 }}
@@ -162,7 +162,7 @@ I'm looking forward to discussing this project with you!`;
                     <div className="container mx-auto max-w-4xl flex justify-between items-center">
                         <button
                             onClick={prevStep}
-                            className="flex items-center gap-2 text-white/40 hover:text-gold transition-colors text-sm uppercase tracking-widest font-medium"
+                            className="flex items-center gap-2 text-muted hover:text-gold transition-colors text-sm uppercase tracking-widest font-medium"
                         >
                             <ArrowLeft size={16} /> Backward
                         </button>
@@ -189,13 +189,13 @@ I'm looking forward to discussing this project with you!`;
                                 >
                                     <Sparkles className="text-gold" size={40} />
                                 </motion.div>
-                                <h1 className="text-5xl md:text-7xl font-serif text-white mb-6 leading-tight">Your story begins with a space.</h1>
-                                <p className="text-xl text-white/60 mb-12 max-w-2xl mx-auto">
+                                <h1 className="text-5xl md:text-7xl font-serif text-foreground mb-6 leading-tight">Your story begins with a space.</h1>
+                                <p className="text-xl text-muted mb-12 max-w-2xl mx-auto">
                                     Let's create an environment that reflects your soul, culture, and vision. Your journey towards modern luxury starts here.
                                 </p>
                                 <button
                                     onClick={nextStep}
-                                    className="bg-gold text-obsidian px-12 py-5 font-bold uppercase tracking-[0.2em] text-sm hover:bg-white transition-all transform hover:scale-105 active:scale-95 shadow-2xl"
+                                    className="bg-gold text-on-gold px-12 py-5 font-bold uppercase tracking-[0.2em] text-sm hover:bg-white transition-all transform hover:scale-105 active:scale-95 shadow-2xl"
                                 >
                                     Start Your Project
                                 </button>
@@ -211,7 +211,7 @@ I'm looking forward to discussing this project with you!`;
                                 className="w-full"
                             >
                                 <p className="text-gold font-bold uppercase tracking-[0.3em] text-xs mb-4 text-center">Step 01</p>
-                                <h2 className="text-4xl md:text-5xl font-serif text-white text-center mb-16">What are we envisioning?</h2>
+                                <h2 className="text-4xl md:text-5xl font-serif text-foreground text-center mb-16">What are we envisioning?</h2>
                                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                                     {projectTypes.map((type) => (
                                         <button
@@ -220,12 +220,12 @@ I'm looking forward to discussing this project with you!`;
                                                 setFormData({ ...formData, projectType: type.id });
                                                 nextStep();
                                             }}
-                                            className={`group p-8 border text-left transition-all duration-500 hover:border-gold ${formData.projectType === type.id ? "bg-gold border-gold" : "bg-white/5 border-white/10"
+                                            className={`group p-8 border text-left transition-all duration-500 hover:border-gold ${formData.projectType === type.id ? "bg-gold border-gold" : "bg-foreground/5 border-foreground/10"
                                                 }`}
                                         >
-                                            <type.icon size={32} className={`mb-6 ${formData.projectType === type.id ? "text-obsidian" : "text-gold"}`} />
-                                            <h3 className={`text-xl font-serif mb-2 ${formData.projectType === type.id ? "text-obsidian" : "text-sand"}`}>{type.label}</h3>
-                                            <p className={`text-sm ${formData.projectType === type.id ? "text-obsidian/60" : "text-white/40"}`}>{type.desc}</p>
+                                            <type.icon size={32} className={`mb-6 ${formData.projectType === type.id ? "text-on-gold" : "text-gold"}`} />
+                                            <h3 className={`text-xl font-serif mb-2 ${formData.projectType === type.id ? "text-on-gold" : "text-foreground"}`}>{type.label}</h3>
+                                            <p className={`text-sm ${formData.projectType === type.id ? "text-on-gold/60" : "text-muted"}`}>{type.desc}</p>
                                         </button>
                                     ))}
                                 </div>
@@ -241,7 +241,7 @@ I'm looking forward to discussing this project with you!`;
                                 className="w-full"
                             >
                                 <p className="text-gold font-bold uppercase tracking-[0.3em] text-xs mb-4 text-center">Step 02</p>
-                                <h2 className="text-4xl md:text-5xl font-serif text-white text-center mb-16">Choose your atmosphere.</h2>
+                                <h2 className="text-4xl md:text-5xl font-serif text-foreground text-center mb-16">Choose your atmosphere.</h2>
                                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
                                     {moodOptions.map((mood) => (
                                         <button
@@ -250,7 +250,7 @@ I'm looking forward to discussing this project with you!`;
                                                 setFormData({ ...formData, mood: mood.id });
                                                 nextStep();
                                             }}
-                                            className={`group relative overflow-hidden p-8 border text-center transition-all duration-500 h-48 flex flex-col items-center justify-center gap-4 ${formData.mood === mood.id ? "bg-white text-obsidian border-white" : "bg-white/5 border-white/10 hover:border-gold/50"
+                                            className={`group relative overflow-hidden p-8 border text-center transition-all duration-500 h-48 flex flex-col items-center justify-center gap-4 ${formData.mood === mood.id ? "bg-white text-on-gold border-white" : "bg-foreground/5 border-foreground/10 hover:border-gold/50"
                                                 }`}
                                         >
                                             <mood.icon size={32} className={`${formData.mood === mood.id ? "text-gold" : "text-gold/40"}`} />
@@ -270,7 +270,7 @@ I'm looking forward to discussing this project with you!`;
                                 className="w-full"
                             >
                                 <p className="text-gold font-bold uppercase tracking-[0.3em] text-xs mb-4 text-center">Step 03</p>
-                                <h2 className="text-4xl md:text-5xl font-serif text-white text-center mb-16">When should we begin?</h2>
+                                <h2 className="text-4xl md:text-5xl font-serif text-foreground text-center mb-16">When should we begin?</h2>
                                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                                     {timelines.map((time) => (
                                         <button
@@ -279,15 +279,15 @@ I'm looking forward to discussing this project with you!`;
                                                 setFormData({ ...formData, timeline: time.id });
                                                 nextStep();
                                             }}
-                                            className={`p-8 border transition-all duration-500 text-center flex flex-col items-center gap-6 ${formData.timeline === time.id ? "bg-gold border-gold text-obsidian" : "bg-white/5 border-white/10 hover:border-gold/30"
+                                            className={`p-8 border transition-all duration-500 text-center flex flex-col items-center gap-6 ${formData.timeline === time.id ? "bg-gold border-gold text-on-gold" : "bg-foreground/5 border-foreground/10 hover:border-gold/30"
                                                 }`}
                                         >
-                                            <div className={`p-4 rounded-full ${formData.timeline === time.id ? "bg-obsidian/10" : "bg-gold/10 text-gold"}`}>
+                                            <div className={`p-4 rounded-full ${formData.timeline === time.id ? "bg-background/10" : "bg-gold/10 text-gold"}`}>
                                                 <time.icon size={32} />
                                             </div>
                                             <div>
                                                 <h3 className="text-xl font-serif mb-2">{time.label}</h3>
-                                                <p className={`text-sm ${formData.timeline === time.id ? "text-obsidian/60" : "text-white/40"}`}>{time.desc}</p>
+                                                <p className={`text-sm ${formData.timeline === time.id ? "text-on-gold/60" : "text-muted"}`}>{time.desc}</p>
                                             </div>
                                         </button>
                                     ))}
@@ -304,7 +304,7 @@ I'm looking forward to discussing this project with you!`;
                                 className="w-full"
                             >
                                 <p className="text-gold font-bold uppercase tracking-[0.3em] text-xs mb-4 text-center">Step 04</p>
-                                <h2 className="text-4xl md:text-5xl font-serif text-white text-center mb-16">Investment philosophy.</h2>
+                                <h2 className="text-4xl md:text-5xl font-serif text-foreground text-center mb-16">Investment philosophy.</h2>
                                 <div className="space-y-4 max-w-xl mx-auto">
                                     {budgets.map((budget) => (
                                         <button
@@ -313,14 +313,14 @@ I'm looking forward to discussing this project with you!`;
                                                 setFormData({ ...formData, budget: budget.id });
                                                 nextStep();
                                             }}
-                                            className={`w-full p-8 border text-left flex items-center justify-between transition-all duration-500 group ${formData.budget === budget.id ? "bg-white text-obsidian border-white" : "bg-white/5 border-white/10 hover:border-gold/50"
+                                            className={`w-full p-8 border text-left flex items-center justify-between transition-all duration-500 group ${formData.budget === budget.id ? "bg-white text-on-gold border-white" : "bg-foreground/5 border-foreground/10 hover:border-gold/50"
                                                 }`}
                                         >
                                             <div>
                                                 <h3 className="text-xl font-serif mb-1">{budget.label}</h3>
-                                                <p className={`text-sm ${formData.budget === budget.id ? "text-obsidian/60" : "text-white/40"}`}>{budget.desc}</p>
+                                                <p className={`text-sm ${formData.budget === budget.id ? "text-on-gold/60" : "text-muted"}`}>{budget.desc}</p>
                                             </div>
-                                            <ArrowRight size={24} className={`transition-transform duration-300 group-hover:translate-x-2 ${formData.budget === budget.id ? "text-gold" : "text-white/20"}`} />
+                                            <ArrowRight size={24} className={`transition-transform duration-300 group-hover:translate-x-2 ${formData.budget === budget.id ? "text-gold" : "text-muted"}`} />
                                         </button>
                                     ))}
                                 </div>
@@ -336,8 +336,8 @@ I'm looking forward to discussing this project with you!`;
                                 className="w-full text-center"
                             >
                                 <p className="text-gold font-bold uppercase tracking-[0.3em] text-xs mb-4">Step 05</p>
-                                <h2 className="text-4xl md:text-5xl font-serif text-white mb-8">Visualize your vision.</h2>
-                                <p className="text-white/40 mb-12 max-w-md mx-auto">Share an inspiration image that captures the feeling you want to evoke. (Optional)</p>
+                                <h2 className="text-4xl md:text-5xl font-serif text-foreground mb-8">Visualize your vision.</h2>
+                                <p className="text-muted mb-12 max-w-md mx-auto">Share an inspiration image that captures the feeling you want to evoke. (Optional)</p>
 
                                 <div className="relative max-w-lg mx-auto">
                                     {formData.inspiration ? (
@@ -345,18 +345,18 @@ I'm looking forward to discussing this project with you!`;
                                             <img src={formData.inspiration.url} alt="Inspiration" className="w-full h-80 object-cover" />
                                             <button
                                                 onClick={() => setFormData({ ...formData, inspiration: null })}
-                                                className="absolute top-4 right-4 bg-obsidian/80 p-2 rounded-full text-white hover:bg-gold transition-colors"
+                                                className="absolute top-4 right-4 bg-background/80 p-2 rounded-full text-foreground hover:bg-gold transition-colors"
                                             >
                                                 <X size={20} />
                                             </button>
                                         </div>
                                     ) : (
-                                        <label className={`block border-2 border-dashed rounded-sm p-24 cursor-pointer transition-all ${uploading ? "opacity-50 cursor-wait" : "border-white/20 hover:border-gold/50 hover:bg-white/5"}`}>
+                                        <label className={`block border-2 border-dashed rounded-sm p-24 cursor-pointer transition-all ${uploading ? "opacity-50 cursor-wait" : "border-foreground/20 hover:border-gold/50 hover:bg-foreground/5"}`}>
                                             <input type="file" className="hidden" accept="image/*" onChange={handleInspirationUpload} disabled={uploading} />
                                             <div className="flex flex-col items-center">
                                                 {uploading ? <Loader2 className="animate-spin text-gold mb-4" size={48} /> : <Camera className="text-gold mb-4" size={48} />}
-                                                <p className="text-sand text-lg mb-2">{uploading ? "Ascending..." : "Upload Inspiration"}</p>
-                                                <p className="text-white/40 text-sm italic">JPG, PNG, WebP</p>
+                                                <p className="text-foreground text-lg mb-2">{uploading ? "Ascending..." : "Upload Inspiration"}</p>
+                                                <p className="text-muted text-sm italic">JPG, PNG, WebP</p>
                                             </div>
                                         </label>
                                     )}
@@ -365,7 +365,7 @@ I'm looking forward to discussing this project with you!`;
                                 <button
                                     onClick={nextStep}
                                     disabled={uploading}
-                                    className="mt-12 text-white/40 hover:text-gold uppercase tracking-[0.3em] text-xs transition-colors disabled:opacity-0"
+                                    className="mt-12 text-muted hover:text-gold uppercase tracking-[0.3em] text-xs transition-colors disabled:opacity-0"
                                 >
                                     Skip this step
                                 </button>
@@ -374,7 +374,7 @@ I'm looking forward to discussing this project with you!`;
                                     <div className="mt-8 flex justify-center">
                                         <button
                                             onClick={nextStep}
-                                            className="bg-gold text-obsidian px-10 py-4 font-bold uppercase tracking-widest text-sm"
+                                            className="bg-gold text-on-gold px-10 py-4 font-bold uppercase tracking-widest text-sm"
                                         >
                                             Next
                                         </button>
@@ -392,7 +392,7 @@ I'm looking forward to discussing this project with you!`;
                                 className="w-full text-center"
                             >
                                 <p className="text-gold font-bold uppercase tracking-[0.3em] text-xs mb-4">Step 06</p>
-                                <h2 className="text-4xl md:text-5xl font-serif text-white mb-16">How may we address you?</h2>
+                                <h2 className="text-4xl md:text-5xl font-serif text-foreground mb-16">How may we address you?</h2>
 
                                 <div className="max-w-md mx-auto space-y-8">
                                     <div className="relative">
@@ -401,7 +401,7 @@ I'm looking forward to discussing this project with you!`;
                                             placeholder="Your Name"
                                             value={formData.name}
                                             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                                            className="w-full bg-transparent border-b-2 border-white/10 py-4 text-2xl font-serif text-sand focus:border-gold focus:outline-none transition-colors placeholder:text-white/10"
+                                            className="w-full bg-transparent border-b-2 border-foreground/10 py-4 text-2xl font-serif text-foreground focus:border-gold focus:outline-none transition-colors placeholder:text-muted"
                                         />
                                     </div>
                                     <div className="relative">
@@ -410,14 +410,14 @@ I'm looking forward to discussing this project with you!`;
                                             placeholder="Your Email or WhatsApp"
                                             value={formData.email}
                                             onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                                            className="w-full bg-transparent border-b-2 border-white/10 py-4 text-2xl font-serif text-sand focus:border-gold focus:outline-none transition-colors placeholder:text-white/10"
+                                            className="w-full bg-transparent border-b-2 border-foreground/10 py-4 text-2xl font-serif text-foreground focus:border-gold focus:outline-none transition-colors placeholder:text-muted"
                                         />
                                     </div>
 
                                     <button
                                         onClick={handleSubmit}
                                         disabled={!formData.name || !formData.email || isSubmitting}
-                                        className="w-full bg-gold text-obsidian py-5 font-bold uppercase tracking-[0.2em] text-sm hover:bg-white disabled:opacity-30 disabled:hover:bg-gold transition-all mt-8 flex items-center justify-center gap-3"
+                                        className="w-full bg-gold text-on-gold py-5 font-bold uppercase tracking-[0.2em] text-sm hover:bg-white disabled:opacity-30 disabled:hover:bg-gold transition-all mt-8 flex items-center justify-center gap-3"
                                     >
                                         {isSubmitting ? <Loader2 className="animate-spin" size={20} /> : "Embark on Design Journey"}
                                     </button>
@@ -440,13 +440,13 @@ I'm looking forward to discussing this project with you!`;
                                 >
                                     <CheckCircle2 className="text-gold" size={64} />
                                 </motion.div>
-                                <h2 className="text-5xl md:text-6xl font-serif text-white mb-6">Manifested.</h2>
-                                <p className="text-xl text-white/60 mb-12 max-w-md mx-auto">
+                                <h2 className="text-5xl md:text-6xl font-serif text-foreground mb-6">Manifested.</h2>
+                                <p className="text-xl text-muted mb-12 max-w-md mx-auto">
                                     Your vision has been received. Our team will review your project details and reach out within 48 hours to begin the alchemy.
                                 </p>
                                 <Link
                                     href="/"
-                                    className="inline-block border-b border-gold text-gold py-2 uppercase tracking-[0.3em] text-xs hover:text-white hover:border-white transition-all"
+                                    className="inline-block border-b border-gold text-gold py-2 uppercase tracking-[0.3em] text-xs hover:text-foreground hover:border-white transition-all"
                                 >
                                     Return to Home
                                 </Link>
