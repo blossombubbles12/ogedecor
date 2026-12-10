@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowLeft, Sparkles } from "lucide-react";
 import { getProductBySlug, getRelatedProducts } from "@/app/actions";
 import ProductDetailClient from "./ProductDetailClient";
+import { permanentRedirect } from "next/navigation";
 
 export const dynamic = "force-dynamic";
 
@@ -18,23 +19,28 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         return {
             title: "Piece Not Found | Ogedecor",
             description: "The requested bespoke decor piece could not be located in the Ogedecor collection.",
+            robots: { index: false },
         };
     }
 
+    const shareImage = product.gallery.find((item) => item.type === "image");
+    const canonical = `/shop/${product.slug}`;
     return {
         title: `${product.name} | Ogedecor Bespoke Decor`,
         description: product.subtitle || product.description.slice(0, 160),
         keywords: [product.name, product.category, "Ogedecor", "luxury furniture", "African decor", "bespoke interior"],
+        alternates: { canonical },
         openGraph: {
             title: `${product.name} — Ogedecor`,
             description: product.subtitle || product.description.slice(0, 160),
-            images: product.image ? [{ url: product.image }] : [],
+            url: canonical,
+            images: shareImage ? [{ url: shareImage.url, alt: shareImage.alt || product.name }] : [],
         },
         twitter: {
             card: "summary_large_image",
             title: `${product.name} — Ogedecor`,
             description: product.subtitle || product.description.slice(0, 160),
-            images: product.image ? [product.image] : [],
+            images: shareImage ? [shareImage.url] : [],
         },
     };
 }
@@ -68,6 +74,7 @@ export default async function ProductDetailPage({ params }: Props) {
         );
     }
 
+    if (slug !== product.slug) permanentRedirect(`/shop/${product.slug}`);
     const relatedProducts = await getRelatedProducts(product.category, product.id);
 
     return (

@@ -1,6 +1,6 @@
 import { Metadata } from "next";
 import { getProjectById } from "@/app/actions";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { Calendar, Tag, ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import ProjectCover from "@/components/ProjectCover";
@@ -19,10 +19,12 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
     return {
         title: project.title,
         description: project.description.substring(0, 160),
+        alternates: { canonical: `/projects/${project.slug}` },
         openGraph: {
             title: `${project.title} | OgeDecor`,
             description: project.description.substring(0, 160),
-            images: shareImage ? [{ url: shareImage.url }] : [],
+            url: `/projects/${project.slug}`,
+            images: shareImage ? [{ url: shareImage.url, alt: shareImage.alt || project.title }] : [],
         },
     };
 }
@@ -46,6 +48,7 @@ export default async function ProjectDetailsPage({ params }: { params: Promise<{
         }
         return notFound();
     }
+    if (id !== project.slug) permanentRedirect(`/projects/${project.slug}`);
 
     const { title, description, category, completionDate, media } = project;
     const mediaItems = Array.isArray(media) ? media : [];
@@ -113,7 +116,7 @@ export default async function ProjectDetailsPage({ params }: { params: Promise<{
                                     <a href={item.url} target="_blank" rel="noreferrer" className="block size-full focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-gold" aria-label={`Open ${title} photo ${index + 1} in a new tab`}>
                                         {/* Direct URLs can point to hosts outside Next's image allowlist. */}
                                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                                        <img src={item.url} alt={`${title} photo ${index + 1}`} loading="lazy" decoding="async" className="size-full object-cover" />
+                                        <img src={item.url} alt={item.alt || `${title} photo ${index + 1}`} loading="lazy" decoding="async" className="size-full object-cover" />
                                     </a>
                                 )}
                             </li>

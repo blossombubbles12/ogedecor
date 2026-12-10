@@ -1,6 +1,7 @@
 "use server";
 
 import { getPayloadClient } from "@/lib/payload";
+import { productUrlIndex, projectSlug } from "@/lib/seo-slugs";
 import { revalidatePath } from "next/cache";
 import { v2 as cloudinary } from "cloudinary";
 import {
@@ -83,9 +84,9 @@ function isVideoUrl(url: string | undefined | null, mimeType?: string): boolean 
 }
 
 // Helper: resolve a Payload upload relation to a URL string
-function resolveUpload(field: any): { url: string; mimeType: string } | null {
+function resolveUpload(field: any): { url: string; mimeType: string; alt?: string } | null {
     if (typeof field === "object" && field !== null && field.url) {
-        return { url: field.url, mimeType: field.mimeType || "" };
+        return { url: field.url, mimeType: field.mimeType || "", alt: field.alt?.trim() || undefined };
     }
     return null;
 }
@@ -105,13 +106,13 @@ export async function getProjects() {
         }
 
         return result.docs.map((doc: any) => {
-            const mediaItems: { url: string; type: "image" | "video" }[] = [];
+            const mediaItems: { url: string; type: "image" | "video"; alt?: string }[] = [];
 
             // Featured image upload (DB column: featured_image_id)
             const fi = resolveUpload(doc.featuredImage);
             if (fi) {
                 const isVid = isVideoUrl(fi.url, fi.mimeType);
-                mediaItems.push({ url: fi.url, type: isVid ? "video" : "image" });
+                mediaItems.push({ url: fi.url, type: isVid ? "video" : "image", alt: fi.alt });
             }
 
             // Gallery array (DB columns: image_id, url, type)
@@ -121,7 +122,7 @@ export async function getProjects() {
                     if (img && !mediaItems.find(i => i.url === img.url)) {
                         const isVid = m.type === "video" || isVideoUrl(img.url, img.mimeType);
                         const t: "image" | "video" = isVid ? "video" : "image";
-                        mediaItems.push({ url: img.url, type: t });
+                        mediaItems.push({ url: img.url, type: t, alt: img.alt });
                         continue;
                     }
                     if (typeof m.url === "string" && m.url.trim()) {
@@ -137,6 +138,7 @@ export async function getProjects() {
 
             return {
                 id: String(doc.id),
+                slug: projectSlug(doc.title, doc.id),
                 title: doc.title,
                 description: doc.description,
                 category: doc.category,
@@ -155,16 +157,18 @@ export async function getProjects() {
 // Get project by ID
 export async function getProjectById(id: string) {
     try {
+        const projectId = id.match(/(?:^|-)(\d+)$/)?.[1];
+        if (!projectId) return null;
         const payload = await getPayloadClient();
-        const doc: any = await payload.findByID({ collection: "projects", id });
+        const doc: any = await payload.findByID({ collection: "projects", id: projectId });
         if (!doc) return null;
 
-        const mediaItems: { url: string; type: "image" | "video" }[] = [];
+        const mediaItems: { url: string; type: "image" | "video"; alt?: string }[] = [];
 
         const fi = resolveUpload(doc.featuredImage);
         if (fi) {
             const isVid = isVideoUrl(fi.url, fi.mimeType);
-            mediaItems.push({ url: fi.url, type: isVid ? "video" : "image" });
+            mediaItems.push({ url: fi.url, type: isVid ? "video" : "image", alt: fi.alt });
         }
 
         if (Array.isArray(doc.media)) {
@@ -173,7 +177,7 @@ export async function getProjectById(id: string) {
                 if (img && !mediaItems.find(i => i.url === img.url)) {
                     const isVid = m.type === "video" || isVideoUrl(img.url, img.mimeType);
                     const t: "image" | "video" = isVid ? "video" : "image";
-                    mediaItems.push({ url: img.url, type: t });
+                    mediaItems.push({ url: img.url, type: t, alt: img.alt });
                     continue;
                 }
                 if (typeof m.url === "string" && m.url.trim()) {
@@ -189,6 +193,7 @@ export async function getProjectById(id: string) {
 
         return {
             id: String(doc.id),
+            slug: projectSlug(doc.title, doc.id),
             title: doc.title,
             description: doc.description,
             category: doc.category,
@@ -264,6 +269,17 @@ export async function createInquiry(data: {
     }
 }
 
+async function getProductRoutes(payload: Awaited<ReturnType<typeof getPayloadClient>>) {
+    const { docs } = await payload.find({
+        collection: "products",
+        sort: ["-createdAt", "-id"],
+        depth: 0,
+        pagination: false,
+        select: { name: true, slug: true },
+    });
+    return productUrlIndex(docs);
+}
+
 // Get all shop products
 export async function getShopProducts() {
     try {
@@ -278,14 +294,13 @@ export async function getShopProducts() {
             return [];
         }
 
+        const { canonical } = await getProductRoutes(payload);
         return result.docs.map((doc: any) => {
             const rawPrice = typeof doc.price === "number" ? doc.price : parseFloat(String(doc.price).replace(/[^0-9.]/g, "")) || 0;
             const currencySymbol = doc.currency === "NGN" ? "₦" : doc.currency === "EUR" ? "€" : doc.currency === "GBP" ? "£" : "$";
             const formattedPrice = `${currencySymbol}${rawPrice.toLocaleString()}`;
 
-            const slug = doc.slug && doc.slug.trim() !== ""
-                ? doc.slug
-                : (doc.name || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+            const slug = canonical.get(doc.id) || String(doc.id);
 
             // Primary image: imageMedia upload (DB: image_media_id) OR legacy image text URL
             const primaryImageUpload = resolveUpload(doc.imageMedia);
@@ -294,16 +309,16 @@ export async function getShopProducts() {
 
             // Gallery: imageMedia already included as primary image
             // gallery array has DB columns: image_id (upload), caption (text)
-            const galleryItems: { url: string; type: "image" | "video" }[] = [];
+            const galleryItems: { url: string; type: "image" | "video"; alt?: string }[] = [];
             if (primaryImage) {
-                galleryItems.push({ url: primaryImage, type: primaryIsVid ? "video" : "image" });
+                galleryItems.push({ url: primaryImage, type: primaryIsVid ? "video" : "image", alt: primaryImageUpload?.alt });
             }
             if (Array.isArray(doc.gallery)) {
                 for (const g of doc.gallery) {
                     const img = resolveUpload(g.image);
                     if (img && !galleryItems.find(i => i.url === img.url)) {
                         const isVid = isVideoUrl(img.url, img.mimeType);
-                        galleryItems.push({ url: img.url, type: isVid ? "video" : "image" });
+                        galleryItems.push({ url: img.url, type: isVid ? "video" : "image", alt: img.alt || g.caption });
                     }
                 }
             }
@@ -345,20 +360,10 @@ export async function getProductBySlug(slugOrId: string) {
     try {
         const payload = await getPayloadClient();
 
-        const bySlug = await payload.find({
-            collection: "products",
-            where: { slug: { equals: slugOrId } },
-            limit: 1,
-        });
-
-        let doc: any = bySlug.docs?.[0];
-        if (!doc) {
-            const all = await payload.find({ collection: "products", limit: 200 });
-            doc = all.docs?.find((d: any) => {
-                const derived = (d as any).name?.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-                return String((d as any).id) === slugOrId || derived === slugOrId;
-            });
-        }
+        const { canonical, routes } = await getProductRoutes(payload);
+        const id = routes.get(slugOrId);
+        if (id === undefined) return null;
+        const doc = await payload.findByID({ collection: "products", id });
 
         if (doc) {
             const rawPrice = typeof doc.price === "number" ? doc.price : parseFloat(String(doc.price).replace(/[^0-9.]/g, "")) || 0;
@@ -370,22 +375,20 @@ export async function getProductBySlug(slugOrId: string) {
             const primaryIsVid = isVideoUrl(primaryImage, primaryImageUpload?.mimeType);
 
             // Gallery: primary image + gallery array items (existing DB columns only)
-            const galleryItems: { url: string; type: "image" | "video" }[] = [];
-            if (primaryImage) galleryItems.push({ url: primaryImage, type: primaryIsVid ? "video" : "image" });
+            const galleryItems: { url: string; type: "image" | "video"; alt?: string }[] = [];
+            if (primaryImage) galleryItems.push({ url: primaryImage, type: primaryIsVid ? "video" : "image", alt: primaryImageUpload?.alt });
 
             if (Array.isArray(doc.gallery)) {
                 for (const g of doc.gallery) {
                     const img = resolveUpload(g.image);
                     if (img && !galleryItems.find(i => i.url === img.url)) {
                         const isVid = isVideoUrl(img.url, img.mimeType);
-                        galleryItems.push({ url: img.url, type: isVid ? "video" : "image" });
+                        galleryItems.push({ url: img.url, type: isVid ? "video" : "image", alt: img.alt || g.caption || undefined });
                     }
                 }
             }
 
-            const slug = doc.slug && doc.slug.trim() !== ""
-                ? doc.slug
-                : doc.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+            const slug = canonical.get(doc.id) || String(doc.id);
 
             return {
                 id: String(doc.id),
@@ -436,13 +439,14 @@ export async function getRelatedProducts(category: string, excludeId: string) {
         });
 
         if (result.docs && result.docs.length > 0) {
+            const { canonical } = await getProductRoutes(payload);
             return result.docs.map((doc: any) => {
                 const rawPrice = typeof doc.price === "number" ? doc.price : parseFloat(String(doc.price).replace(/[^0-9.]/g, "")) || 0;
                 const currencySymbol = doc.currency === "NGN" ? "₦" : doc.currency === "EUR" ? "€" : doc.currency === "GBP" ? "£" : "$";
                 return {
                     id: String(doc.id),
                     name: doc.name,
-                    slug: doc.slug || doc.name.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+                    slug: canonical.get(doc.id) || String(doc.id),
                     price: rawPrice,
                     formattedPrice: `${currencySymbol}${rawPrice.toLocaleString()}`,
                     currency: doc.currency || "USD",

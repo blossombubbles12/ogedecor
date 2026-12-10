@@ -66,7 +66,7 @@ export default function FeaturedProjects() {
                         const size = index === 0 || index === 3 ? "col-span-2 md:col-span-2" : "col-span-1";
 
                         return (
-                            <Link href={`/projects/${project.id}`} key={project.id} className={size}>
+                            <Link href={`/projects/${project.slug || project.id}`} key={project.id} className={size}>
                                 <motion.div
                                     initial={{ opacity: 0, y: 20 }}
                                     whileInView={{ opacity: 1, y: 0 }}

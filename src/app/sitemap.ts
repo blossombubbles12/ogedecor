@@ -1,7 +1,23 @@
 import { MetadataRoute } from 'next'
+import { getProjects, getShopProducts } from '@/app/actions'
 
-export default function sitemap(): MetadataRoute.Sitemap {
-    const baseUrl = 'https://ogedecor.com'
+export const dynamic = 'force-dynamic'
+const baseUrl = 'https://ogedecor.com'
+
+function sitemapImages(media: { type: string; url: string }[]) {
+    return media.flatMap(({ type, url }) => {
+        if (type !== 'image' || !url) return []
+        try {
+            const image = new URL(url, baseUrl)
+            return ['https:', 'http:'].includes(image.protocol) ? [image.href] : []
+        } catch {
+            return []
+        }
+    })
+}
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+    const [projects, products] = await Promise.all([getProjects(), getShopProducts()])
 
     return [
         {
@@ -34,5 +50,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
             changeFrequency: 'monthly',
             priority: 0.6,
         },
+        ...projects.map((project) => ({
+            url: `${baseUrl}/projects/${project.slug}`,
+            lastModified: project.updatedAt,
+            images: sitemapImages(project.media),
+        })),
+        ...products.map((product) => ({
+            url: `${baseUrl}/shop/${product.slug}`,
+            images: sitemapImages(product.gallery),
+        })),
     ]
 }

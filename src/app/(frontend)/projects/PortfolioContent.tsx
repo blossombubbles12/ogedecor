@@ -123,7 +123,7 @@ export default function PortfolioContent() {
                                             <h3 className="text-3xl font-serif text-white mb-6 leading-tight">{project.title}</h3>
 
                                             <Link
-                                                href={`/projects/${project.id}`}
+                                                href={`/projects/${project.slug || project.id}`}
                                                 className="inline-flex items-center gap-3 text-white border-b border-white/40 pb-2 self-start hover:border-[#f4d28d] hover:text-[#f4d28d] transition-colors duration-300"
                                             >
                                                 <span className="text-sm uppercase tracking-widest">Explore Project</span>

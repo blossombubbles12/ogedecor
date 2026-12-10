@@ -4,6 +4,7 @@ export const Media: CollectionConfig = {
   slug: 'media',
   admin: {
     group: 'Studio & Portfolio',
+    description: 'Use short, descriptive filenames for new uploads, such as black-pendant-light.webp.',
   },
   upload: {
     staticDir: 'public/media',
@@ -39,6 +40,9 @@ export const Media: CollectionConfig = {
       name: 'alt',
       type: 'text',
       required: true,
+      admin: {
+        description: 'Describe what is visible, including relevant finishes, colours or room details.',
+      },
     },
     {
       name: 'caption',

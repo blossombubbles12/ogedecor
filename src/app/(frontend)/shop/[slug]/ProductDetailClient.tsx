@@ -23,7 +23,7 @@ import {
 } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 
-type GalleryItem = { url: string; type: "image" | "video" };
+type GalleryItem = { url: string; type: "image" | "video"; alt?: string };
 
 interface ProductDetailProps {
     product: {
@@ -42,10 +42,10 @@ interface ProductDetailProps {
         inStock?: boolean;
         materials?: string;
         dimensions?: {
-            height?: string;
-            width?: string;
-            depth?: string;
-            weight?: string;
+            height?: string | null;
+            width?: string | null;
+            depth?: string | null;
+            weight?: string | null;
         };
         deliveryInfo?: {
             leadTime?: string;
@@ -184,7 +184,7 @@ export default function ProductDetailClient({ product, relatedProducts }: Produc
                                 <>
                                     <img
                                         src={selectedItem.url}
-                                        alt={product.name}
+                                        alt={selectedItem.alt || product.name}
                                         className="max-h-full max-w-full w-auto h-auto object-contain transition-transform duration-500 group-hover:scale-105"
                                     />
                                     {/* Fullscreen Trigger */}
@@ -233,7 +233,7 @@ export default function ProductDetailClient({ product, relatedProducts }: Produc
                                                 <Play size={18} className="text-gold" fill="currentColor" />
                                             </div>
                                         ) : (
-                                            <img src={item.url} alt={`${product.name} angle ${idx + 1}`} className="max-h-full max-w-full w-auto h-auto object-contain" />
+                                            <img src={item.url} alt={item.alt || `${product.name} angle ${idx + 1}`} className="max-h-full max-w-full w-auto h-auto object-contain" />
                                         )}
                                         {item.type === "video" && (
                                             <span className="absolute bottom-1 left-1 text-[7px] uppercase tracking-widest bg-gold text-on-gold px-1 rounded font-bold">Video</span>
@@ -502,7 +502,7 @@ export default function ProductDetailClient({ product, relatedProducts }: Produc
                         </button>
                         <img
                             src={selectedItem.url}
-                            alt={product.name}
+                            alt={selectedItem.alt || product.name}
                             className="max-w-full max-h-[90vh] object-contain rounded-lg border border-foreground/10"
                             onClick={(e) => e.stopPropagation()}
                         />
