@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Image from "next/image";
 
 export default function BrandStory() {
     return (
@@ -46,11 +47,16 @@ export default function BrandStory() {
                     whileInView={{ opacity: 1, scale: 1 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.8 }}
-                    className="relative h-[600px] w-full bg-neutral-900 rounded-sm overflow-hidden"
+                    className="relative aspect-square w-full bg-surface-muted rounded-sm overflow-hidden"
                 >
-                    {/* Abstract/Portrait Placeholder */}
-                    <div className="absolute inset-0 bg-[url('/philosophy-bg.png')] bg-cover bg-center opacity-80" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+                    <Image
+                        src="/soul-and-structure.webp"
+                        alt="Two warm linear wall lights above a neutral sofa in a contemporary living room"
+                        fill
+                        sizes="(min-width: 1536px) 712px, (min-width: 768px) 45vw, calc(100vw - 48px)"
+                        className="object-cover"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" aria-hidden="true" />
 
                     <div className="absolute bottom-8 left-8">
                         <p className="text-[#f4d28d] font-serif text-2xl italic">"Luxury is a feeling."</p>
