@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Menu, X, ShoppingBag } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useCart } from "@/context/CartContext";
+import ChristmasLights from "./ChristmasLights";
 
 export default function NavBar() {
     const [isScrolled, setIsScrolled] = useState(false);
@@ -33,7 +34,8 @@ export default function NavBar() {
                 className="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-surface/95 backdrop-blur-md border-b border-foreground/10 py-3.5 sm:py-4 "
             >
                 <div className="container mx-auto px-4 sm:px-6 flex items-center justify-between">
-                    <Link href="/" className="flex items-center">
+                    <Link href="/" className="relative flex items-center">
+                        <span className="christmas-logo-hat" aria-hidden="true" />
                         <img
                             src="/ogedecor.png"
                             alt="OgeDecor Logo"
@@ -85,6 +87,7 @@ export default function NavBar() {
                         </button>
                     </div>
                 </div>
+                <ChristmasLights />
             </header>
 
             {/* Mobile Menu Overlay */}

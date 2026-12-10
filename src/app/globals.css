@@ -37,6 +37,92 @@ body {
   filter: brightness(0.55) saturate(1.35);
 }
 
+.christmas-logo-hat {
+  position: absolute;
+  z-index: 1;
+  top: -9px;
+  left: -4px;
+  width: 23px;
+  height: 15px;
+  transform: rotate(-17deg);
+  background: #ad2935;
+  border-radius: 70% 95% 16% 12%;
+  box-shadow: inset -4px 0 #852632;
+  pointer-events: none;
+}
+
+.christmas-logo-hat::before,
+.christmas-logo-hat::after {
+  content: "";
+  position: absolute;
+  background: #fffaf0;
+  border: 1px solid #dfcfb7;
+}
+
+.christmas-logo-hat::before {
+  right: -3px;
+  top: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.christmas-logo-hat::after {
+  inset: auto -1px -1px;
+  height: 5px;
+  border-radius: 5px;
+}
+
+.christmas-lights {
+  position: absolute;
+  inset-inline: 0;
+  display: flex;
+  justify-content: center;
+  height: 13px;
+  overflow: hidden;
+  border-top: 1px solid #746754;
+  pointer-events: none;
+}
+
+header > .christmas-lights {
+  bottom: -7px;
+}
+
+footer > .christmas-lights {
+  top: 0;
+}
+
+.christmas-lights span {
+  flex: 0 0 clamp(26px, 4vw, 42px);
+  display: grid;
+  justify-items: center;
+  --bulb: #a73240;
+}
+
+.christmas-lights span:nth-child(3n + 2) {
+  --bulb: #bf8524;
+}
+
+.christmas-lights span:nth-child(3n) {
+  --bulb: #3d7158;
+}
+
+.christmas-lights span::before {
+  content: "";
+  width: 4px;
+  height: 2px;
+  background: #746754;
+}
+
+.christmas-lights span::after {
+  content: "";
+  width: 6px;
+  height: 8px;
+  border-radius: 45% 45% 55% 55%;
+  background: var(--bulb);
+  box-shadow: 0 0 5px color-mix(in srgb, var(--bulb) 45%, transparent);
+}
+
 .bg-strip-pattern {
   background-color: var(--surface-muted);
   background-image: repeating-linear-gradient(

@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { Instagram, Facebook, Twitter, Mail } from "lucide-react";
+import ChristmasLights from "./ChristmasLights";
 
 export default function Footer() {
     return (
-        <footer className="bg-background border-t border-foreground/10 pt-20 pb-10">
+        <footer className="relative bg-background border-t border-foreground/10 pt-20 pb-10">
+            <ChristmasLights />
             <div className="container mx-auto px-6">
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
                     <div className="space-y-6">
