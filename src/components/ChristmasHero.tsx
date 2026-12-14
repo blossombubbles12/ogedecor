@@ -128,7 +128,7 @@ export default function ChristmasHero() {
             >
               <div className={styles.copy}>
                 <h1 className={styles.heading}>
-                  {slide.heading} <em>{slide.accent}</em>
+                  {slide.heading} <span>{slide.accent}</span>
                 </h1>
                 <p className={styles.description}>{slide.description}</p>
                 <Link href={slide.href} className={styles.shopLink} tabIndex={current ? 0 : -1}>
@@ -140,7 +140,7 @@ export default function ChristmasHero() {
                   src={slide.image}
                   alt={slide.alt}
                   fill
-                  sizes="(min-width: 1540px) 825px, (min-width: 900px) 55vw, calc(100vw - 32px)"
+                  sizes="100vw"
                   preload={index === 0}
                   className={styles.photo}
                 />
