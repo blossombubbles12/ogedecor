@@ -11,7 +11,7 @@ const slides = [
     heading: "Make Room",
     accent: "for Christmas",
     description: "A cosy seat, a sculptural side table, and a place to welcome your favourite people.",
-    image: "/christmas-living-room.webp",
+    image: "/christmas-hero/living-room.webp",
     alt: "Forest-green corduroy sofa beside a white scalloped side table in a sunlit Christmas room",
     label: "Shop the collection",
     href: "/shop",
@@ -20,8 +20,8 @@ const slides = [
     heading: "Set the",
     accent: "Holiday Glow",
     description: "Warm pendant light for Christmas dinners that linger.",
-    image: "/christmas-pendant.webp",
-    alt: "Black pendant lamp glowing amber beside an ochre curtain",
+    image: "/christmas-hero/pendant.webp",
+    alt: "Black pendant lamp casting amber light over a Christmas dinner table",
     label: "Shop lighting",
     href: "/shop?category=Lighting",
   },
@@ -29,8 +29,8 @@ const slides = [
     heading: "A Little",
     accent: "Christmas Colour",
     description: "A bright red knot cushion to dress up your favourite seat.",
-    image: "/christmas-knot-cushion.webp",
-    alt: "Bright red woven knot cushion on a sunlit ivory sofa",
+    image: "/christmas-hero/knot-cushion.webp",
+    alt: "Bright red woven knot cushion on an ivory sofa beside an olive-green throw",
     label: "Shop cushions",
     href: "/shop?q=throw+pillows",
   },
@@ -38,7 +38,7 @@ const slides = [
     heading: "A Place for",
     accent: "Every Toast",
     description: "A scalloped side table for drinks and easy conversation.",
-    image: "/christmas-side-table.webp",
+    image: "/christmas-hero/side-table.webp",
     alt: "White scalloped side table with a black crescent leg beside a sofa",
     label: "Shop side tables",
     href: "/shop?q=side+coffee+table",
@@ -47,7 +47,7 @@ const slides = [
     heading: "Stay a",
     accent: "Little Longer",
     description: "Make space for everyone on a plush corduroy sectional.",
-    image: "/christmas-sectional.webp",
+    image: "/christmas-hero/sectional.webp",
     alt: "Charcoal corduroy sectional with a chaise and a rust-coloured throw",
     label: "Shop sofas",
     href: "/shop?category=Furniture&q=corduroy",
@@ -140,7 +140,7 @@ export default function ChristmasHero() {
                   src={slide.image}
                   alt={slide.alt}
                   fill
-                  sizes="100vw"
+                  sizes="(max-width: 700px) max(100vw, 850px), max(100vw, 1056px)"
                   preload={index === 0}
                   className={styles.photo}
                 />

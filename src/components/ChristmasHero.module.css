@@ -21,7 +21,7 @@
   display: grid;
   align-items: center;
   min-width: 0;
-  min-height: clamp(32rem, 47vw, 47rem);
+  min-height: clamp(30rem, 45.5vw, 53rem);
   pointer-events: none;
 }
 
@@ -49,18 +49,19 @@
 .scene::after {
   content: "";
   background:
-    linear-gradient(90deg, rgb(16 13 11 / 90%) 0%, rgb(16 13 11 / 73%) 31%, rgb(16 13 11 / 20%) 66%, transparent 100%),
-    linear-gradient(0deg, rgb(16 13 11 / 76%), transparent 30%);
+    linear-gradient(90deg, rgb(16 13 11 / 66%), rgb(16 13 11 / 40%) 36%, transparent 68%),
+    linear-gradient(0deg, rgb(16 13 11 / 55%), transparent 26%);
 }
 
 .photo {
   object-fit: cover;
-  object-position: center var(--photo-y, 56%);
+  object-position: right center;
 }
 
-.slide:nth-child(2) { --photo-y: 45%; }
-.slide:nth-child(3) { --photo-y: 55%; }
-.slide:nth-child(4) { --photo-y: 65%; }
+.slide:nth-child(2) { --mobile-photo-x: 82%; }
+.slide:nth-child(3) { --mobile-photo-x: 88%; }
+.slide:nth-child(4) { --mobile-photo-x: 69%; }
+.slide:nth-child(5) { --mobile-photo-x: 85%; }
 
 .copy {
   width: min(100%, 1600px);
@@ -164,15 +165,16 @@
   }
 
   .photo {
-    object-position: center;
+    max-height: 70%;
+    object-position: var(--mobile-photo-x, 79%) center;
   }
 
   .scene::after {
-    background: linear-gradient(0deg, rgb(16 13 11 / 97%) 0%, rgb(16 13 11 / 84%) 32%, rgb(16 13 11 / 20%) 73%, transparent 100%);
+    background: linear-gradient(to bottom, transparent 30%, #191613 70%);
   }
 
   .copy {
-    padding-top: 9rem;
+    padding-top: clamp(19rem, 50svh, 23rem);
   }
 
   .heading {
