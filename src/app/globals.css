@@ -78,14 +78,14 @@ body {
   inset-inline: 0;
   display: flex;
   justify-content: center;
-  height: 13px;
+  height: 19px;
   overflow: hidden;
   border-top: 1px solid #746754;
   pointer-events: none;
 }
 
 header > .christmas-lights {
-  bottom: -7px;
+  bottom: -13px;
 }
 
 footer > .christmas-lights {
@@ -95,57 +95,51 @@ footer > .christmas-lights {
 .christmas-lights span {
   flex: 0 0 clamp(26px, 4vw, 42px);
   display: grid;
+  grid-template-rows: 3px 9px;
   justify-items: center;
-  --bulb: #a73240;
+  --bulb: #d33148;
+  --twinkle-delay: 0s;
 }
 
 .christmas-lights span:nth-child(3n + 2) {
-  --bulb: #bf8524;
+  --bulb: #e3971e;
+  --twinkle-delay: -1.2s;
 }
 
 .christmas-lights span:nth-child(3n) {
-  --bulb: #3d7158;
+  --bulb: #209064;
+  --twinkle-delay: -2.4s;
 }
 
 .christmas-lights span::before {
   content: "";
   width: 4px;
-  height: 2px;
+  height: 3px;
   background: #746754;
 }
 
 .christmas-lights span::after {
   content: "";
-  width: 6px;
-  height: 8px;
+  width: 7px;
+  height: 9px;
   border-radius: 45% 45% 55% 55%;
   background: var(--bulb);
-  box-shadow: 0 0 5px color-mix(in srgb, var(--bulb) 45%, transparent);
+  box-shadow: 0 0 5px 1px var(--bulb);
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .christmas-lights span::after {
-    animation: christmas-twinkle 4.8s ease-in-out infinite;
-  }
-
-  .christmas-lights span:nth-child(3n + 2)::after {
-    animation-delay: -1.6s;
-  }
-
-  .christmas-lights span:nth-child(3n)::after {
-    animation-delay: -3.2s;
+    animation: christmas-twinkle 3.6s ease-in-out var(--twinkle-delay) infinite;
   }
 }
 
 @keyframes christmas-twinkle {
-  0%, 100% {
-    opacity: 0.32;
-    box-shadow: 0 0 0 transparent;
+  0%, 66%, 100% {
+    opacity: 0.22;
   }
 
-  42%, 58% {
+  20%, 44% {
     opacity: 1;
-    box-shadow: 0 0 6px 1px color-mix(in srgb, var(--bulb) 65%, transparent);
   }
 }
 

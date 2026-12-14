@@ -50,10 +50,10 @@ export default function BrandStory() {
                     className="relative aspect-square w-full bg-surface-muted rounded-sm overflow-hidden"
                 >
                     <Image
-                        src="/soul-and-structure.webp"
-                        alt="Two warm linear wall lights above a neutral sofa in a contemporary living room"
+                        src="/soul-and-structure-interior.webp"
+                        alt="Sunlit interior with a limewashed arch, a walnut lounge chair, a terracotta vessel, and a woven wall hanging"
                         fill
-                        sizes="(min-width: 1536px) 712px, (min-width: 768px) 45vw, calc(100vw - 48px)"
+                        sizes="(min-width: 1536px) 712px, (min-width: 768px) calc(50vw - 56px), calc(100vw - 48px)"
                         className="object-cover"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" aria-hidden="true" />
