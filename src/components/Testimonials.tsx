@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Quote } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { useState, useEffect } from "react";
 
@@ -78,8 +79,15 @@ export default function Testimonials() {
             </section>
 
             {/* Final CTA */}
-            <section className="bg-surface-muted bg-[url('/christmas-sectional.webp')] bg-cover bg-[center_57%] pt-56 pb-6 sm:px-8 md:bg-[center_55%] md:py-24">
-                <div className="container mx-auto flex justify-end px-4">
+            <section className="relative isolate overflow-hidden bg-surface-muted pt-56 pb-6 sm:px-8 md:py-24">
+                <Image
+                    src="/christmas-hero/sectional.webp"
+                    alt=""
+                    fill
+                    sizes="max(100vw, 704px)"
+                    className="-z-10 max-h-80 object-cover object-[80%_center] md:max-h-none md:object-right"
+                />
+                <div className="container mx-auto px-4">
                     <div className="w-full max-w-lg bg-surface/95 px-6 py-8 text-center md:px-10 md:py-12 md:text-left">
                         <h2 className="mb-5 font-serif text-4xl text-foreground md:text-5xl">Ready to elevate your space?</h2>
                         <p className="mb-7 text-lg text-muted">
